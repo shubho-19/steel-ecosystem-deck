@@ -1,0 +1,45 @@
+﻿/* ---------- 01 · Cover: an explorable axonometric PEB warehouse frame ---------- */
+.s01 .cover-art { left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+.s01 .title { left: 96px; bottom: 196px; font-family: var(--display); font-size: 132px; line-height: .92; font-weight: 700; letter-spacing: -.045em; color: var(--on-dark-1); pointer-events: none; }
+.s01 .cover-block { left: 96px; top: 918px; font-size: 14px; text-transform: uppercase; letter-spacing: .1em; color: var(--on-dark-3); }
+
+/* idle: the whole drawing (with its hit areas and labels) drifts 5px over 10s; paused while explored */
+.peb .float { animation: peb-float 10s ease-in-out infinite; }
+.exploring .peb .float { animation-play-state: paused; }
+@keyframes peb-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) { .peb .float { animation: none; } }
+
+/* hierarchy: primary steel (solid, bright) > connections > secondary steel (faint) > cladding > setting-out */
+.peb .pri { fill: #1B3049; stroke: #DCE3E6; stroke-width: 1.8; stroke-linejoin: round; }
+.peb .hp { fill: none; stroke: #DCE3E6; stroke-width: 3; stroke-linecap: round; }
+.peb .sec { fill: none; stroke: rgba(159,176,189,.62); stroke-width: .9; stroke-linecap: round; }
+.peb .bp { fill: #1B3049; stroke: #9FB0BD; stroke-width: 1; }
+.peb .grid { fill: none; stroke: rgba(233,238,239,.14); stroke-width: 1; stroke-dasharray: 22 5 3 5; }
+.peb .grid[data-fx="draw"] { stroke-dasharray: 1; }
+.peb .bay { fill: rgba(23,190,166,.07); stroke: rgba(23,190,166,.35); stroke-width: 1; stroke-dasharray: 3 5; }
+.peb .sel { fill: none; stroke: var(--teal-500); stroke-width: 1.7; stroke-linecap: round; }
+.peb .clad-roof { fill: #1E3650; stroke: #8FA1B4; stroke-width: .8; }
+.peb .clad-far { fill: #162A40; stroke: #6F8296; stroke-width: .8; }
+.peb .clad-wall { fill: #13253A; stroke: #8FA1B4; stroke-width: .8; }
+.peb .rib { fill: none; stroke: rgba(143,161,180,.45); stroke-width: .6; }
+
+/* exploring: the hot part turns teal, everything else steps back */
+.peb .part { transition: opacity 260ms ease; }
+.peb .part path { transition: stroke 200ms ease, fill 200ms ease; }
+.exploring .peb .part:not(.hot):not([data-part="cladding"]) { opacity: .4; }
+.exploring .peb .part[data-part="cladding"] { opacity: .55; }
+.peb .part.hot .pri, .peb .part.hot .bp { stroke: var(--teal-500); fill: #1C3B4A; }
+.peb .part.hot .sec, .peb .part.hot .hp { stroke: var(--teal-500); stroke-opacity: 1; stroke-width: 1.6; }
+
+/* hit layer: same geometry, stroked wide, never painted */
+.peb .hits path, .peb .hits circle { fill: transparent; stroke: transparent; cursor: crosshair; }
+.peb .hit-s { stroke-width: 16; pointer-events: stroke; }
+.peb .hit-a { stroke-width: 10; pointer-events: all; }
+.peb .hit:focus { outline: none; }
+
+/* labels: hidden until their part is active */
+.peb .tag { opacity: 0; transform: translateY(3px); transition: opacity 200ms ease, transform 260ms var(--ease-out); pointer-events: none; }
+.peb .tag.hot { opacity: 1; transform: none; }
+.peb .ldr { fill: none; stroke: rgba(233,238,239,.5); stroke-width: 1; }
+.peb .ldr-d { fill: var(--teal-500); }
+.peb .ann { font-family: var(--mono); font-size: 14px; fill: var(--on-dark-1); letter-spacing: .03em; }

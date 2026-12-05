@@ -1,0 +1,7 @@
+/* ---------- 16 · Closing: the cover's structure, nearly complete ---------- */
+.s16 .cl-art { left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+.s16 .stmt { left: 96px; top: 150px; width: 860px; font-family: var(--display); font-size: 76px; line-height: 1.02; font-weight: 700; letter-spacing: -.04em; color: var(--on-dark-1); text-wrap: balance; }
+.s16 .next { left: 96px; top: 600px; width: 760px; }
+.s16 .next h2 { font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--teal-500); margin-bottom: 16px; }
+.s16 .next li { display: flex; align-items: center; gap: 18px; height: 54px; border-top: 1px solid var(--line-2); font-size: 23px; letter-spacing: -.01em; color: var(--on-dark-1); }
+.s16 .next li .ic { font-size: 22px; color: var(--teal-500); }

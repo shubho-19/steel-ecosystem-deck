@@ -1,0 +1,28 @@
+/* ---------- 13 · Business model: levers rise like a staircase ---------- */
+.s13 .head { left: 96px; top: 150px; width: 1000px; }
+.s13 .stairs { left: 96px; top: 0; width: 1708px; height: 1080px; pointer-events: none; }
+.s13 .stair-line { left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; z-index: 1; }
+.s13 #bm-line { fill: none; stroke: var(--navy-900); stroke-width: 2; stroke-linejoin: miter; }
+
+/* proposed levers: open, quiet surfaces; only the free tier is solid */
+.s13 .blk { position: absolute; bottom: 200px; width: 268px; padding: 28px 24px 0; pointer-events: auto; background: rgba(250,251,250,.62); border: 1px dashed rgba(16,31,50,.32); border-top: none; }
+.s13 .blk.free { background: var(--teal-500); border: none; }
+.s13 .blk .ic { font-size: 26px; margin-bottom: 18px; color: var(--teal-700); }
+.s13 .blk.free .ic { color: var(--navy-900); }
+.s13 .blk h3 { font-family: var(--display); font-size: 23px; line-height: 1.18; font-weight: 600; letter-spacing: -.018em; margin-bottom: 10px; }
+.s13 .blk p { font-size: 16.5px; line-height: 1.42; color: var(--fg-2); }
+.s13 .blk.free p { color: var(--navy-900); }
+.s13 .blk .tag { position: absolute; left: 24px; bottom: 18px; font-family: var(--mono); font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--fg-3); }
+.s13 .blk.free .tag { color: var(--navy-900); }
+.s13 .blk[data-s] { opacity: 1; transform: none; clip-path: inset(100% 0 0 0); transition: clip-path 900ms var(--ease-out); }
+.s13 .blk[data-s].on { clip-path: inset(-6px); transition-delay: calc(var(--d, 0) * 1ms); }
+.s13 .blk[data-s].off { opacity: 1 !important; clip-path: inset(100% 0 0 0); }
+
+.s13 .flag { left: 390px; top: 466px; z-index: 2; }
+.s13 .flag i { position: absolute; left: 0; top: 0; width: 2px; height: 140px; background: var(--orange-700); }
+.s13 .flag span { position: absolute; left: 2px; top: 0; display: flex; align-items: center; gap: 10px; white-space: nowrap; height: 42px; padding: 0 18px 0 14px; background: var(--orange-500); color: var(--navy-900); font-size: 17px; font-weight: 600; }
+.s13 .flag .ic { font-size: 18px; }
+.s13 .axis { left: 96px; top: 906px; width: 1708px; }
+.s13 .axis span { display: block; font-size: 13px; letter-spacing: .05em; text-transform: uppercase; color: var(--fg-2); margin-bottom: 6px; }
+.s13 .axis svg { width: 1708px; height: 20px; }
+.s13 .axis path { fill: none; stroke: var(--fg); stroke-width: 1.5; vector-effect: non-scaling-stroke; }

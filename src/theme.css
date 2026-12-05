@@ -1,0 +1,54 @@
+/* ==========================================================================
+   THEME — design tokens for the Steel & PEB Ecosystem deck
+   Source of truth: project design-system.md. Edit colours / type / motion here.
+   Tokens marked (derived) are contrast-safe variants of the project palette,
+   needed because teal/orange on white fail WCAG for small text.
+   ========================================================================== */
+:root {
+  /* ---- Palette (project design system) ---- */
+  --navy-900: #101F32;   /* primary dark background, high-emphasis text */
+  --navy-800: #182B40;   /* secondary dark surface */
+  --teal-500: #17BEA6;   /* primary accent */
+  --mint-100: #D9F7EF;   /* soft accent surface */
+  --canvas:   #F1F3F2;   /* main light background (no pure white anywhere) */
+  --canvas-2: #E9EEED;   /* secondary light surface */
+  --white:    #FAFBFA;   /* card surface */
+  --muted:    #657586;   /* secondary copy (large text / graphics) */
+  --orange-500: #F59141; /* rare attention accent */
+  --border:   #D7DEDD;   /* grid lines and hairlines on light */
+  --on-dark-1: #E9EEEF;  /* primary text on navy: softened white */
+
+  /* ---- Derived (contrast-safe) ---- */
+  --navy-700: #214160;   /* lines and fills on dark */
+  --teal-700: #0B7F70;   /* teal text on light (4.9:1 on white) */
+  --orange-700: #B35708; /* orange text on light (4.8:1 on white) */
+  --muted-strong: #4F6072; /* small secondary text on light (5.9:1) */
+  --on-dark-2: #B6C3D1;  /* secondary text on navy (9.5:1) */
+  --on-dark-3: #8FA1B4;  /* tertiary text on navy (6.4:1) */
+
+  /* ---- Typography ----
+     Space Grotesk 600/700: titles and headlines only (.display .h1 .h2, slide titles, figures).
+     Inter: body copy, descriptions, UI labels. Plex Mono: annotations, measurements,
+     metadata and slide numbering. */
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* ---- Motion: one family for the whole deck ----
+     --ease-out   entrances (fast start, long settle)
+     --ease-move  things already on screen that travel (the datum, selections)
+     --ease-draw  line drawing: even pen speed, soft ends */
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-move: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-draw: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-micro: 160ms;
+  --t-small: 300ms;
+  --t-slide: 560ms;
+  --t-exit: 280ms;
+  --t-move: 900ms;
+  --t-diagram: 800ms;
+
+  /* ---- Layout (1920x1080 canvas) ---- */
+  --margin: 96px;
+}

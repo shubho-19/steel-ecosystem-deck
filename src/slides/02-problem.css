@@ -1,0 +1,31 @@
+/* ---------- 02 · The industry problem ---------- */
+.s02 .copy { left: 96px; top: 168px; width: 600px; }
+.s02 .h1 { margin-bottom: 40px; }
+.s02 .stack { display: grid; }
+.s02 .stack > * { grid-area: 1 / 1; }
+.s02 .lead { font-size: 26px; }
+.s02 .lead.b { color: var(--accent-t); font-weight: 520; }
+.s02 .field { left: 760px; top: 150px; width: 1064px; height: 800px; }
+.s02 .tangle { left: 0; top: 0; width: 1064px; height: 800px; overflow: visible; }
+/* step 0: the chain between the five threads is broken at every link (break marks, as on a drawing) */
+.s02 .chain path { fill: none; stroke: #9DAAB6; stroke-width: 1.5; stroke-linecap: round; }
+.s02 .chain .brk { stroke: var(--orange-500); stroke-width: 1.8; }
+.s02 .links path { fill: none; stroke: var(--accent); stroke-width: 2; }
+.s02 .frag {
+  position: absolute; left: 0; top: 0; width: 340px; display: flex; gap: 18px; align-items: flex-start;
+  padding: 20px 22px; background: var(--surface); border: 1.5px dashed #9AA9B8; border-radius: 6px;
+  transform: translate(var(--ax), var(--ay)) rotate(var(--ar));
+  opacity: 0;
+  transition: transform 900ms var(--ease), border-color 500ms ease, background 500ms ease, opacity 520ms var(--ease-out);
+  transition-delay: calc(var(--d) * 0.5ms);
+}
+/* entrance: each thread arrives on its own, in reading order */
+.s02.is-active .frag { opacity: 1; transition-delay: calc(var(--d) * 1ms + 200ms); }
+.s02.is-active.st1 .frag { transition-delay: calc(var(--d) * 0.5ms); }
+.s02 .frag h3 { font-size: 21px; line-height: 1.22; font-weight: 600; letter-spacing: -.01em; }
+.s02 .frag p { font-size: 18px; line-height: 1.3; margin-top: 8px; color: var(--accent-t); font-weight: 560; max-height: 0; opacity: 0; overflow: hidden; transition: opacity 500ms ease 400ms, max-height 600ms var(--ease); }
+.s02 .frag .ico { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 6px; background: var(--canvas); color: var(--fg-2); font-size: 22px; transition: background 500ms, color 500ms; }
+.s02.st1 .frag { transform: translate(var(--bx), var(--by)) rotate(var(--br)); border-style: solid; border-color: var(--accent); }
+.s02.st1 .frag p { max-height: 64px; opacity: 1; }
+.s02.st1 .frag .ico { background: var(--mint-100); color: var(--teal-700); }
+.s02 .hubc { position: absolute; left: 432px; top: 300px; width: 200px; height: 200px; border-radius: 50%; background: var(--navy-900); color: var(--on-dark-1); display: grid; place-items: center; text-align: center; padding: 30px; box-shadow: 0 0 0 10px var(--mint-100), 0 0 0 11px var(--accent); font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -.01em; }

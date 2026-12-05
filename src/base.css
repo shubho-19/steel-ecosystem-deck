@@ -1,0 +1,260 @@
+/* ==========================================================================
+   BASE — stage, slide system, chrome, typography, shared components
+   ========================================================================== */
+@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 300 700; font-display: swap; src: url(__SPACEGROTESK__) format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(__INTER__) format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url(__PLEX400__) format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url(__PLEX500__) format("woff2"); }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: #060D17; }
+body {
+  font-family: var(--font);
+  font-optical-sizing: auto;
+  font-feature-settings: "cv05", "cv08";
+  font-kerning: normal;
+  color: var(--navy-900);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+a { color: inherit; }
+ul { list-style: none; }
+:focus-visible { outline: 2px solid var(--teal-500); outline-offset: 3px; border-radius: 4px; }
+svg { display: block; }
+.ic { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Stage: fixed 1920x1080 canvas scaled to the viewport ---------- */
+.viewport { position: fixed; inset: 0; }
+.stage {
+  position: absolute; left: 50%; top: 50%;
+  width: 1920px; height: 1080px; margin: -540px 0 0 -960px;
+  transform: scale(var(--scale, 1)); transform-origin: center center;
+  overflow: hidden; background: var(--navy-900);
+}
+
+/* ---------- Slide layer ---------- */
+/* Slide change: the outgoing slide leaves quickly and in place; the incoming one settles
+   in from the direction of travel. The datum (below) is the one thing that moves across. */
+.slide {
+  position: absolute; inset: 0; overflow: hidden;
+  visibility: hidden; opacity: 0; transform: translateX(16px);
+  color: var(--fg); background: var(--bg);
+  transition: opacity var(--t-slide) var(--ease-out), transform var(--t-slide) var(--ease-out), visibility 0s linear var(--t-slide);
+}
+.slide.is-active { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; z-index: 2; }
+.slide.is-leaving { visibility: visible; opacity: 0; transform: none; transition: opacity var(--t-exit) ease-out; z-index: 1; }
+.slide.instant * { transition: none !important; animation: none !important; }
+
+/* Setting-out grid: registration crosses on a 192px module (two 96px margins),
+   instead of ruled graph paper. Present on every slide, never louder than a hairline. */
+.slide::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 192px 192px;
+  background-position: 96px 96px;
+  -webkit-mask: var(--cross-mask); mask: var(--cross-mask);
+  -webkit-mask-size: 192px 192px; mask-size: 192px 192px;
+  -webkit-mask-position: 86px 86px; mask-position: 86px 86px;
+}
+:root { --cross-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192'%3E%3Cpath d='M0 10h21M10 0v21' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E"); }
+.slide > * { position: relative; }
+.slide > .abs, .slide > svg.art { position: absolute; }
+
+.slide[data-theme="dark"] {
+  --bg: var(--navy-900); --fg: var(--on-dark-1); --fg-2: var(--on-dark-2); --fg-3: var(--on-dark-3);
+  --line: rgba(255,255,255,.16); --line-2: rgba(255,255,255,.08);
+  --surface: var(--navy-800); --surface-2: rgba(255,255,255,.045);
+  --accent: var(--teal-500); --accent-t: var(--teal-500); --attn: var(--orange-500); --attn-t: var(--orange-500);
+  --grid: rgba(255,255,255,.22); --grid-major: rgba(255,255,255,.05); --ink-on-accent: var(--navy-900);
+}
+.slide[data-theme="light"] {
+  --bg: var(--canvas); --fg: var(--navy-900); --fg-2: var(--muted-strong); --fg-3: #5A6B7C;
+  --line: #C6D0CF; --line-2: var(--border);
+  --surface: var(--white); --surface-2: var(--white);
+  --accent: var(--teal-500); --accent-t: var(--teal-700); --attn: var(--orange-500); --attn-t: var(--orange-700);
+  --grid: #C9D2D1; --grid-major: var(--border); --ink-on-accent: var(--navy-900);
+}
+.slide[data-theme="mint"] {
+  --bg: var(--mint-100); --fg: var(--navy-900); --fg-2: #35505C; --fg-3: #3F5A66;
+  --line: rgba(15,29,48,.22); --line-2: rgba(15,29,48,.12);
+  --surface: var(--white); --surface-2: rgba(250,251,250,.6);
+  --accent: var(--teal-500); --accent-t: #0A6F62; --attn: var(--orange-500); --attn-t: var(--orange-700);
+  --grid: rgba(15,29,48,.24); --grid-major: rgba(15,29,48,.07); --ink-on-accent: var(--navy-900);
+}
+
+/* ---------- Reveal system (JS toggles .on from data-s / data-h) ---------- */
+[data-s] {
+  opacity: 0; transform: translateY(var(--rise, 12px));
+  transition: opacity 520ms var(--ease-out), transform 760ms var(--ease-out);
+}
+/* roles: the lead travels furthest, decoration only fades */
+[data-s][data-role="lead"] { --rise: 22px; }
+[data-s][data-role="deco"] { transform: none; }
+[data-s].on { opacity: 1; transform: none; transition-delay: calc(var(--d, 0) * 1ms); }
+[data-s][data-fx="fade"] { transform: none; }
+[data-s][data-fx="scale"] { transform: scale(.92); transform-box: fill-box; transform-origin: center; }
+[data-s][data-fx="scale"].on { transform: none; }
+[data-s][data-fx="left"] { transform: translateX(-18px); }
+[data-s][data-fx="left"].on { transform: none; }
+[data-s][data-fx="right"] { transform: translateX(18px); }
+[data-s][data-fx="right"].on { transform: none; }
+[data-s][data-fx="draw"] { opacity: 1; transform: none; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset var(--dur, 900ms) var(--ease-draw); }
+[data-s][data-fx="draw"].on { stroke-dashoffset: 0; }
+[data-s].off { opacity: 0 !important; pointer-events: none; transition-delay: 0s !important; }
+[data-s][data-fx="draw"].off { stroke-dashoffset: 1; opacity: 1 !important; }
+.slide svg [data-s] { transform-box: fill-box; }
+
+/* ---------- Typography ---------- */
+/* scale: display 112 · h1 60 · h2 40 · h3 28 · lead 27 · body 23 · small 19 · note 15 */
+.display, .h1, .h2 { font-family: var(--display); text-wrap: balance; }
+.display { font-size: 112px; line-height: .96; font-weight: 700; letter-spacing: -.04em; }
+.h1 { font-size: 60px; line-height: 1.06; font-weight: 600; letter-spacing: -.032em; }
+.h2 { font-size: 40px; line-height: 1.12; font-weight: 600; letter-spacing: -.022em; }
+.h3 { font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -.012em; }
+.lead { font-size: 27px; line-height: 1.45; font-weight: 400; color: var(--fg-2); letter-spacing: -.006em; text-wrap: pretty; }
+.body { font-size: 23px; line-height: 1.45; color: var(--fg-2); text-wrap: pretty; }
+.small { font-size: 19px; line-height: 1.4; color: var(--fg-2); }
+.note { font-size: 15px; line-height: 1.5; color: var(--fg-3); }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+/* measurement voice: dimensions, grid references, units, sources */
+.mono { font-family: var(--mono); font-weight: 400; letter-spacing: .02em; }
+/* oversized figures: light Space Grotesk, tight */
+.figure { font-family: var(--display); font-weight: 300; letter-spacing: -.045em; line-height: .8; font-variant-numeric: lining-nums; }
+.strong { font-weight: 600; color: var(--fg); }
+.accent-t { color: var(--accent-t); }
+.attn-t { color: var(--attn-t); }
+
+/* ---------- Slide chrome (header injected by build) ---------- */
+.top {
+  position: absolute; left: var(--margin); right: var(--margin); top: 44px; height: 40px;
+  display: flex; align-items: center; justify-content: space-between; z-index: 5; color: var(--fg);
+}
+.top .brand { display: flex; align-items: center; gap: 14px; font-size: 16px; font-weight: 600; letter-spacing: 0; }
+.top .brand svg { width: 34px; height: 28px; color: var(--accent); }
+.top .brand small { font-size: 15px; font-weight: 400; color: var(--fg-3); }
+.top .chapter { font-family: var(--mono); font-size: 14px; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-3); }
+
+/* ---------- Datum: one hairline that persists across slides ----------
+   Each slide declares where its datum sits (data-datum="y" and data-datum-x="x").
+   The building's ground line on the cover becomes the chart baseline on slide 3 and
+   the beam on slide 5: the line glides between them instead of being redrawn. */
+.datum { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 3; pointer-events: none; overflow: visible; color: var(--teal-500); }
+.datum .dl, .datum .dn { transition: transform var(--t-move) var(--ease-move), opacity 400ms ease; }
+.datum .dl line { stroke: currentColor; stroke-width: 1.5; }
+.datum .dl .ext { stroke-opacity: .32; stroke-dasharray: 2 8; }
+.datum .dn circle { fill: var(--bg-stage, #101F32); stroke: currentColor; stroke-width: 2; transition: fill 400ms ease; }
+.datum .dn .tk { stroke: currentColor; stroke-width: 1.5; }
+.datum.off .dl, .datum.off .dn { opacity: 0; }
+.datum.hide-node .dn { opacity: 0; }
+.stage[data-theme="light"] .datum { color: var(--teal-700); --bg-stage: var(--canvas); }
+.stage[data-theme="mint"] .datum { color: #0A6F62; --bg-stage: var(--mint-100); }
+
+/* ---------- Page footnote / source line ---------- */
+.foot { position: absolute; left: var(--margin); right: var(--margin); bottom: 82px; font-size: 14.5px; line-height: 1.5; color: var(--fg-3); max-width: 1500px; }
+.foot b { font-weight: 600; color: var(--fg-2); }
+.foot a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+
+/* ---------- Evidence key: solid = verified, hatched = preliminary, dashed = illustrative ---------- */
+.key { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 550; color: var(--fg-2); white-space: nowrap; }
+.key i { width: 16px; height: 16px; display: inline-block; border: 1.5px solid var(--accent); flex: none; }
+.key--solid i { background: var(--accent); }
+.key--hatch i { background: repeating-linear-gradient(135deg, var(--accent) 0 1.5px, transparent 1.5px 5px); }
+.key--dash i { border-style: dashed; border-color: var(--fg-2); }
+.hatch { background-image: repeating-linear-gradient(135deg, var(--hatch, var(--accent)) 0 1px, transparent 1px 8px); }
+.keyrow { display: flex; gap: 28px; align-items: center; }
+
+/* ---------- Small shared UI ---------- */
+.pill { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 17px; font-size: 16px; font-weight: 550; border: 1px solid var(--line); color: var(--fg-2); background: var(--surface-2); white-space: nowrap; }
+.pill .ic { width: 16px; height: 16px; }
+.pill--accent { color: var(--accent-t); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+.pill--attn { color: var(--attn-t); border-color: color-mix(in srgb, var(--attn) 60%, transparent); }
+.pill--dash { border-style: dashed; }
+.btn-ghost { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 8px; color: var(--hfg); transition: background var(--t-micro) ease, color var(--t-micro) ease; }
+.btn-ghost:hover { background: var(--hhover); }
+.btn-ghost .ic { width: 22px; height: 22px; }
+
+/* ---------- HUD: five chapter segments · slide number · steps · controls ----------
+   Identical on every slide. Each segment: chapter number + name over a 3px bar.
+   Active = teal (one pip per slide inside it), completed = subdued teal, upcoming = muted grey.
+   Clicking a segment opens the navigator at that chapter. */
+.hud {
+  position: absolute; left: var(--margin); right: var(--margin); bottom: 26px; height: 52px; z-index: 20;
+  display: flex; align-items: center; gap: 40px;
+  --hfg: var(--on-dark-1); --hmute: rgba(233,238,239,.5); --hline: rgba(233,238,239,.14); --hhover: rgba(255,255,255,.08); --hacc: var(--teal-500);
+  color: var(--hfg);
+}
+.stage[data-theme="light"] .hud { --hfg: var(--navy-900); --hmute: #6B7B8A; --hline: rgba(16,31,50,.12); --hhover: rgba(16,31,50,.06); --hacc: var(--teal-700); }
+.stage[data-theme="mint"] .hud { --hfg: var(--navy-900); --hmute: #4D6670; --hline: rgba(16,31,50,.14); --hhover: rgba(16,31,50,.07); --hacc: #0A6F62; }
+
+.hud .rail { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.hud .seg { display: flex; flex-direction: column; gap: 9px; padding: 6px 0; text-align: left; cursor: pointer; }
+.hud .seg .lbl { font-family: var(--mono); font-size: 12.5px; letter-spacing: .04em; color: var(--hmute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 300ms ease; }
+.hud .seg .lbl b { font-weight: 400; margin-right: 8px; }
+.hud .seg .bar { display: flex; gap: 0; height: 3px; transition: gap 400ms var(--ease-move); }
+.hud .seg .bar i { flex: 1; background: var(--hline); transition: background 300ms ease; }
+.hud .seg.done .bar i { background: color-mix(in srgb, var(--hacc) 38%, transparent); }
+.hud .seg.done .lbl { color: color-mix(in srgb, var(--hacc) 70%, var(--hmute)); }
+.hud .seg.cur .lbl { color: var(--hacc); }
+.hud .seg.cur .bar { gap: 3px; }
+.hud .seg.cur .bar i { background: color-mix(in srgb, var(--hacc) 26%, transparent); }
+.hud .seg.cur .bar i.past, .seg.cur .bar i.now { background: var(--hacc); }
+.hud .seg:hover .lbl { color: var(--hfg); }
+.hud .seg:focus-visible { outline: none; }
+.hud .seg:focus-visible .lbl { color: var(--hfg); text-decoration: underline; text-underline-offset: 4px; }
+
+.hud .count { font-family: var(--mono); font-size: 17px; color: var(--hmute); min-width: 84px; letter-spacing: .02em; }
+.hud .count b { color: var(--hfg); font-weight: 500; }
+.stepdots { display: flex; gap: 2px; align-items: center; min-width: 96px; }
+.stepdots button { width: 20px; height: 24px; display: grid; place-items: center; }
+.stepdots button::before { content: ""; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--hmute); transition: background 200ms ease, border-color 200ms ease; }
+.stepdots button.done::before, .stepdots button.cur::before { background: var(--hacc); border-color: var(--hacc); }
+.stepdots button.cur::before { width: 9px; height: 9px; }
+.ctrls { margin-left: auto; display: flex; gap: 4px; }
+
+/* ---------- Contents drawer ---------- */
+.drawer { position: absolute; right: 0; top: 0; bottom: 0; width: 620px; z-index: 40; background: var(--navy-900); color: var(--on-dark-1); padding: 56px 56px 40px; overflow: auto; border-left: 1px solid rgba(255,255,255,.14); transform: translateX(100%); visibility: hidden; transition: transform 420ms var(--ease), visibility 0s linear 420ms; }
+.drawer.open { transform: none; visibility: visible; transition-delay: 0s; }
+.drawer h2 { font-size: 28px; font-weight: 620; letter-spacing: -.015em; margin-bottom: 28px; display: flex; justify-content: space-between; align-items: center; }
+.drawer .grp { margin-top: 20px; }
+.drawer .item { padding-top: 7px !important; padding-bottom: 7px !important; }
+.drawer .grp h3 { font-family: var(--mono); font-size: 14px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: var(--on-dark-3); margin-bottom: 8px; }
+.drawer .grp h3 b { color: var(--teal-500); font-weight: 400; margin-right: 10px; }
+.drawer .grp.cur h3 { color: var(--on-dark-1); }
+.drawer .item { display: flex; gap: 18px; width: 100%; text-align: left; padding: 10px 12px; margin: 0 -12px; border-radius: 6px; font-size: 20px; line-height: 1.3; color: var(--on-dark-2); transition: background 160ms ease, color 160ms ease; }
+.drawer .item span { font-feature-settings: "tnum"; color: var(--on-dark-3); width: 28px; flex: none; }
+.drawer .item:hover { background: rgba(255,255,255,.07); color: var(--on-dark-1); }
+.drawer .item.cur { color: var(--on-dark-1); }
+.drawer .item.cur span { color: var(--teal-500); }
+.scrim { position: absolute; inset: 0; z-index: 30; background: rgba(6,13,23,.5); opacity: 0; visibility: hidden; transition: opacity 300ms ease, visibility 0s linear 300ms; }
+.scrim.open { opacity: 1; visibility: visible; transition-delay: 0s; }
+
+/* ---------- Reduced motion: no travel, short fades ---------- */
+@media (prefers-reduced-motion: reduce) {
+  [data-s] { transform: none !important; transition: opacity 150ms linear !important; transition-delay: 0s !important; }
+  [data-s][data-fx="draw"] { transition: none !important; }
+  .slide { transform: none !important; transition: opacity 150ms linear, visibility 0s linear 150ms !important; }
+  .slide.is-active { transition-delay: 0s !important; }
+  .seg .bar, .seg .bar i, .drawer { transition: none !important; }
+  .datum .dl, .datum .dn { transition: opacity 150ms linear !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- Print: every slide on its own 1920x1080 page, all steps shown ---------- */
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { height: auto; overflow: visible; background: var(--white); }
+  .viewport { position: static; }
+  .stage { position: static; transform: none; margin: 0; width: 1920px; height: auto; overflow: visible; }
+  .slide { position: relative; display: block; visibility: visible !important; opacity: 1 !important; transform: none !important; width: 1920px; height: 1080px; page-break-after: always; break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  [data-s], [data-s].off { opacity: 1 !important; transform: none !important; transition: none !important; }
+  [data-s][data-h] { display: none !important; }
+  [data-s][data-fx="draw"], [data-s][data-fx="draw"].off { stroke-dashoffset: 0 !important; }
+  .s13 .blk[data-s] { clip-path: none !important; }
+  .hud, .drawer, .scrim, .datum { display: none !important; }
+  .slide::after { content: attr(data-n) " / __N__"; position: absolute; right: var(--margin); bottom: 36px; font-size: 16px; font-weight: 600; color: var(--fg-3); }
+}
+body.print-preview .slide { position: relative; }

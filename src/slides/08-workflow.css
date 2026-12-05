@@ -1,0 +1,46 @@
+/* ---------- 08 · Tender and quotation workflow ---------- */
+.s08 .head { left: 96px; top: 150px; width: 540px; font-size: 52px; }
+.s08 .rail { left: 96px; top: 420px; width: 520px; list-style: none; margin: 0; padding: 0; }
+.s08 .rail li { position: relative; }
+.s08 .rail li::before { content: ""; position: absolute; left: 21px; top: 44px; bottom: -42px; width: 2px; background: var(--line); }
+.s08 .rail li:last-child::before { display: none; }
+.s08 .rail li.done::before { background: var(--accent); }
+.s08 .step { display: grid; grid-template-columns: 44px 1fr; gap: 18px; align-items: center; width: 100%; height: 86px; text-align: left; border-radius: 6px; transition: background var(--t-micro) ease; }
+.s08 .step:hover { background: rgba(15,29,48,.04); }
+.s08 .dot { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--canvas); display: grid; place-items: center; font-size: 18px; font-weight: 650; color: var(--fg-2); font-feature-settings: "tnum"; transition: all 400ms var(--ease); position: relative; z-index: 1; }
+.s08 .step b { display: block; font-size: 23px; line-height: 1.2; font-weight: 600; letter-spacing: -.012em; color: var(--fg-2); transition: color 300ms ease; }
+.s08 .step small { display: block; font-size: 15px; font-weight: 600; color: var(--fg-3); margin-top: 3px; }
+.s08 li.done .dot { background: var(--mint-100); border-color: var(--accent); color: var(--teal-700); }
+.s08 li.cur .dot { background: var(--accent); border-color: var(--accent); color: var(--navy-900); box-shadow: 0 0 0 7px rgba(23,190,166,.18); }
+.s08 li.cur .step b, .s08 li.done .step b { color: var(--fg); }
+.s08 .panel { left: 680px; top: 142px; width: 1144px; height: 800px; background: var(--white); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.s08 .view { position: absolute; inset: 0; padding: 44px 52px; }
+.s08 .vt { font-size: 30px; font-weight: 620; letter-spacing: -.02em; display: flex; align-items: center; gap: 16px; margin-bottom: 30px; }
+.s08 .ta { font-size: 34px; line-height: 1.35; letter-spacing: -.02em; padding: 34px 38px; border: 1.5px solid var(--navy-900); border-radius: 8px; min-height: 240px; margin-bottom: 26px; }
+.s08 .chips { display: flex; gap: 14px; margin-bottom: 30px; }
+.s08 .vnote { position: absolute; left: 52px; right: 52px; bottom: 40px; font-size: 18px; color: var(--fg-2); border-top: 1px solid var(--line-2); padding-top: 18px; }
+.s08 .fieldtable { border-top: 1px solid var(--line); }
+.s08 .frow { display: grid; grid-template-columns: 290px 1fr 220px; align-items: center; min-height: 68px; border-bottom: 1px solid var(--line-2); font-size: 23px; }
+.s08 .frow .k { font-size: 18px; color: var(--fg-2); font-weight: 520; }
+.s08 .frow .val { font-weight: 560; letter-spacing: -.012em; }
+.s08 .frow .st { text-align: right; font-size: 15px; font-weight: 600; color: var(--teal-700); display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
+.s08 .frow.miss { background: repeating-linear-gradient(135deg, rgba(245,145,65,.12) 0 1px, transparent 1px 9px); outline: 1.5px dashed var(--orange-500); outline-offset: -1px; }
+.s08 .frow.miss .val { color: var(--orange-700); font-weight: 520; font-size: 20px; }
+.s08 .frow.miss .st { color: var(--orange-700); }
+.s08 .frow.filled .val { display: flex; align-items: center; gap: 14px; }
+.s08 .frow .chip { font-style: normal; display: inline-flex; align-items: center; height: 28px; padding: 0 11px; border-radius: 14px; background: var(--mint-100); border: 1px solid color-mix(in srgb, var(--teal-500) 45%, transparent); color: var(--teal-700); font-size: 14px; font-weight: 600; letter-spacing: 0; white-space: nowrap; }
+.s08 .status { position: absolute; left: 52px; right: 52px; bottom: 40px; display: flex; gap: 14px; align-items: center; font-size: 19px; font-weight: 520; padding: 18px 22px; background: var(--mint-100); border-radius: 6px; }
+.s08 .status .ic { font-size: 22px; color: var(--teal-700); }
+.s08 .fan { position: absolute; left: 24px; top: 96px; width: 1096px; height: 560px; }
+.s08 .fan text { font-family: var(--font); }
+.s08 .qgrid { display: grid; grid-template-columns: 250px repeat(3, 1fr); border-top: 1px solid var(--line); }
+.s08 .qgrid > div { min-height: 66px; display: flex; align-items: center; border-bottom: 1px solid var(--line-2); padding: 0 12px; font-size: 21px; }
+.s08 .qgrid .h { font-size: 19px; font-weight: 640; min-height: 62px; letter-spacing: -.01em; }
+.s08 .qgrid .k { font-size: 18px; color: var(--fg-2); padding-left: 0; }
+.s08 .qgrid .sk { width: 100%; }
+.s08 .qgrid .sk i { display: block; height: 10px; background: var(--border); border-radius: 5px; width: var(--w, 60%); }
+.s08 .qgrid .sk.miss i { background: none; border: 1.5px dashed var(--orange-500); height: 14px; }
+.s08 .cmp > div { font-weight: 560; letter-spacing: -.01em; }
+.s08 .cmp .diff { background: rgba(23,190,166,.12); }
+.s08 .cmp .k.diff { position: relative; background: none; }
+.s08 .cmp .k.diff::after { content: "differs"; margin-left: 12px; font-size: 13px; font-weight: 650; color: var(--teal-700); border: 1px solid var(--accent); border-radius: 9px; padding: 1px 8px; }

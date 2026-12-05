@@ -1,0 +1,18 @@
+/* ---------- 15 · Go-to-market roadmap ---------- */
+.s15 .head { left: 96px; top: 150px; width: 900px; }
+.s15 .art { z-index: 0; overflow: visible; }
+.s15 .art .path { stroke: var(--accent); stroke-width: 2.5; fill: none; stroke-dasharray: 2 9; stroke-linecap: round; }
+.s15 .art .path[data-s] { stroke-dasharray: 1; }
+.s15 .art .ring { fill: rgba(23,190,166,.12); stroke: var(--accent); stroke-width: 2.5; }
+.s15 .art .ring.p1 { fill: var(--accent); }
+.s15 .art .halo { fill: none; stroke: rgba(23,190,166,.3); stroke-width: 1; stroke-dasharray: 3 7; }
+.s15 .art .pn { font-family: var(--display); font-weight: 300; fill: var(--on-dark-1); text-anchor: middle; dominant-baseline: central; letter-spacing: -.03em; }
+.s15 .art .pn.p1 { fill: var(--navy-900); }
+.s15 .phases { inset: 0; pointer-events: none; }
+.s15 .ph { position: absolute; width: 370px; pointer-events: auto; }
+.s15 .ph h3 { font-family: var(--display); font-size: 26px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 14px; }
+.s15 .ph ul { display: grid; gap: 9px; margin-bottom: 18px; }
+.s15 .ph li { font-size: 17.5px; line-height: 1.4; color: var(--on-dark-2); padding-left: 20px; position: relative; }
+.s15 .ph li::before { content: ""; position: absolute; left: 0; top: .5em; width: 8px; height: 8px; border: 1.5px solid var(--accent); border-radius: 50%; }
+.s15 .gate { border: 1.5px dashed var(--attn); border-radius: 6px; padding: 12px 16px 14px; font-size: 15.5px; line-height: 1.4; color: var(--on-dark-1); }
+.s15 .gate b { display: block; font-family: var(--mono); font-size: 12.5px; font-weight: 400; letter-spacing: .05em; text-transform: uppercase; color: var(--attn); margin-bottom: 4px; }

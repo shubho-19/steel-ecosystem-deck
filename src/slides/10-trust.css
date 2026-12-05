@@ -1,0 +1,30 @@
+/* ---------- 10 · Trust and verification: a stack built from the ground up ---------- */
+.s10 .head { left: 96px; top: 150px; width: 600px; font-size: 52px; }
+.s10 .warn { left: 96px; top: 560px; width: 540px; padding-top: 22px; border-top: 2px solid var(--orange-500); display: grid; grid-template-columns: 30px 1fr; gap: 16px; }
+.s10 .warn .ic { font-size: 24px; color: var(--orange-700); margin-top: 3px; }
+.s10 .warn p { font-size: 21px; line-height: 1.5; color: var(--fg-2); }
+.s10 .warn b { color: var(--fg); font-weight: 600; display: block; margin-bottom: 6px; }
+
+.s10 .stack { left: 760px; top: 150px; width: 1064px; height: 760px; }
+.s10 .slab { position: absolute; left: 0; right: 0; height: 228px; display: grid; grid-template-columns: 72px 1fr 250px; gap: 28px; align-items: start; padding: 34px 40px 0; }
+.s10 .slab.id { top: 520px; background: var(--navy-900); color: var(--on-dark-1); }
+.s10 .slab.cap { top: 268px; background: var(--white); border: 1.5px solid var(--teal-500); }
+.s10 .slab.perf { top: 16px; border: 1.5px dashed rgba(16,31,50,.4); }
+/* each layer settles onto the one below */
+.s10 .slab[data-s] { transform: translateY(-18px); }
+.s10 .slab[data-s].on { transform: none; }
+.s10 .no { font-size: 15px; color: var(--teal-700); padding-top: 9px; }
+.s10 .id .no { color: var(--teal-500); }
+.s10 h3 { font-family: var(--display); font-size: 32px; font-weight: 600; letter-spacing: -.022em; margin-bottom: 4px; }
+.s10 .slab .q { font-size: 20px; margin-bottom: 14px; color: var(--fg-2); }
+.s10 .id .q { color: var(--on-dark-2); }
+.s10 .slab ul { display: grid; gap: 4px; }
+.s10 .slab li { font-size: 18px; line-height: 1.4; padding-left: 20px; position: relative; }
+.s10 .slab li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 1.5px; background: currentColor; opacity: .55; }
+.s10 .when { font-size: 14px; line-height: 1.5; color: var(--fg-3); padding-top: 11px; text-align: right; }
+.s10 .when b { display: block; font-weight: 500; color: var(--teal-700); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 2px; }
+.s10 .perf .when b { color: var(--fg-2); }
+.s10 .id .when { color: var(--on-dark-2); }
+.s10 .id .when b { color: var(--teal-500); }
+.s10 .axis { left: 96px; top: 860px; display: flex; align-items: center; gap: 12px; font-size: 18px; color: var(--fg-2); }
+.s10 .axis .ic { font-size: 20px; color: var(--teal-700); }

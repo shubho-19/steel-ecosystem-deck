@@ -1,0 +1,20 @@
+/* ---------- 06 · Stakeholder ecosystem ---------- */
+.s06 .head { left: 96px; top: 150px; width: 1100px; }
+.s06 .sub { left: 96px; top: 238px; width: 1000px; font-size: 26px; }
+.s06 .bays { left: 96px; top: 340px; width: 1728px; height: 560px; display: grid; grid-template-columns: repeat(6, 1fr); }
+.s06 .bay { position: relative; padding: 0 26px; border-left: 1.5px solid var(--fg); transition: background var(--t-small) ease; }
+.s06 .bay:hover, .s06 .bay:focus-within { background: linear-gradient(180deg, rgba(217,247,239,.9), rgba(217,247,239,.15)); }
+.s06 .bub { width: 68px; height: 68px; border-radius: 50%; border: 1.5px solid var(--fg); background: var(--canvas); display: grid; place-items: center; margin: -34px 0 22px -60px; position: relative; font-size: 30px; transition: background var(--t-small) ease, color var(--t-small) ease, border-color var(--t-small) ease; }
+.s06 .bay:hover .bub { background: var(--accent); border-color: var(--accent); color: var(--navy-900); }
+.s06 .bub .ic { stroke-width: 1.6; }
+.s06 .bay h3 { font-size: 27px; line-height: 1.16; font-weight: 640; letter-spacing: -.02em; margin-bottom: 22px; min-height: 94px; }
+.s06 .bay ul { border-top: 1px solid var(--line); }
+.s06 .bay li { font-size: 19px; line-height: 1.32; color: var(--fg-2); padding: 13px 0; border-bottom: 1px solid var(--line-2); transition: color var(--t-small) ease; }
+.s06 .bay:hover li { color: var(--fg); }
+.s06 .bay li.explore { color: var(--fg-3); border-bottom: 0; }
+.s06 .bay li.explore i { display: inline-block; font-style: normal; font-size: 14px; font-weight: 600; padding: 2px 9px; border: 1px dashed var(--fg-3); border-radius: 10px; margin-top: 8px; }
+.s06 .span { left: 96px; top: 930px; width: 1728px; height: 1px; background: var(--fg); }
+.s06 .span::before, .s06 .span::after { content: ""; position: absolute; top: -10px; width: 1px; height: 20px; background: var(--fg); transform: rotate(35deg); }
+.s06 .span::before { left: 0; } .s06 .span::after { right: 0; }
+.s06 .span span { position: absolute; left: 50%; top: -17px; transform: translateX(-50%); background: var(--canvas); padding: 0 22px; font-size: 20px; font-weight: 600; letter-spacing: -.005em; }
+.s06 .bay-line { position: absolute; }

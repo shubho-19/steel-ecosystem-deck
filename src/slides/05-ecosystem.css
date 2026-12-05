@@ -1,0 +1,40 @@
+/* ---------- 05 · Proposed ecosystem: the AI layer as a beam, parties as its supports ---------- */
+.s05 .head { left: 96px; top: 150px; width: 940px; }
+.s05 .readout { left: 1296px; top: 150px; width: 528px; min-height: 200px; padding-top: 20px; border-top: 1.5px solid var(--accent); }
+.s05 .rd-empty { font-size: 21px; line-height: 1.45; color: var(--on-dark-2); max-width: 470px; }
+.s05 .rd-name { font-size: 34px; font-weight: 600; font-stretch: 90%; letter-spacing: -.02em; margin-bottom: 12px; color: var(--on-dark-1); }
+.s05 dl > div { display: grid; grid-template-columns: 84px 1fr; gap: 12px; padding: 6px 0; }
+.s05 dt { font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); padding-top: 4px; }
+.s05 dd { font-size: 19px; line-height: 1.42; color: var(--on-dark-2); }
+.s05 .rd-body { animation: rd-in 280ms var(--ease-out); }
+@keyframes rd-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.s05 .eco-svg { left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; overflow: visible; }
+.s05 #eco-hatch line { stroke: rgba(23,190,166,.22); stroke-width: 1.2; }
+.s05 .beam-h { fill: url(#eco-hatch); }
+.s05 .beam-fill { fill: var(--navy-800); }
+.s05 .flange { fill: none; stroke: var(--teal-500); stroke-width: 2; }
+.s05 .stiff { stroke: rgba(23,190,166,.5); stroke-width: 1.2; }
+.s05 .sup { fill: none; stroke: var(--on-dark-1); stroke-width: 1.6; stroke-linejoin: round; }
+.s05 .gnd { stroke: rgba(255,255,255,.45); stroke-width: 1.2; }
+.s05 .beam-t { left: 300px; width: 1320px; top: 579px; text-align: center; font-size: 26px; font-weight: 600; font-stretch: 92%; letter-spacing: -.01em; color: var(--on-dark-1); pointer-events: none; }
+.s05 .beam-t::before, .s05 .beam-t::after { content: ""; display: inline-block; width: 18px; height: 1.5px; background: var(--accent); vertical-align: middle; margin: 0 18px 4px; }
+
+.s05 .spoke { fill: none; stroke: rgba(255,255,255,.55); stroke-width: 1.6; transition: stroke 300ms ease, opacity 300ms ease, stroke-width 300ms ease; }
+.s05 .spoke.partner { stroke: rgba(255,255,255,.42); stroke-dasharray: 7 6; }
+.s05.has-sel .spoke, .s05.has-sel .sup { opacity: .35; }
+.s05 .spoke.hot, .s05 .sup.hot { stroke: var(--orange-500); opacity: 1; stroke-width: 2.4; }
+.s05 #eco-pulse { fill: var(--orange-500); }
+
+.s05 .node { position: absolute; width: 260px; margin-left: -130px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; cursor: pointer; padding: 6px 0; }
+.s05 .node .j { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--accent); background: var(--navy-900); transition: background 200ms ease, border-color 200ms ease, transform 300ms var(--ease-out); }
+.s05 .node span { font-size: 23px; font-weight: 600; letter-spacing: -.005em; color: var(--on-dark-1); transition: color 200ms ease; }
+.s05 .node.flow { flex-direction: column-reverse; }
+.s05 .node.party .j { width: 26px; height: 26px; background: var(--accent); }
+.s05 .node.party span { font-size: 34px; font-stretch: 88%; letter-spacing: -.02em; }
+.s05 .node.partner .j { border-style: dashed; }
+.s05 .node.partner span { color: var(--on-dark-2); font-weight: 500; }
+.s05.has-sel .node span { color: var(--on-dark-3); }
+.s05 .node:hover .j, .s05 .node:focus-visible .j, .s05 .node.sel .j { transform: scale(1.25); background: var(--accent); }
+.s05 .node.sel span, .s05 .node.pair span { color: var(--on-dark-1); }
+.s05 .node.pair .j { border-color: var(--orange-500); background: var(--orange-500); }

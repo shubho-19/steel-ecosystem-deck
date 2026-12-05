@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Connected Steel &amp; PEB Ecosystem</title>
+<meta name="description" content="Interactive pitch presentation: an AI-powered B2B ecosystem for steel, PEB and construction.">
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<!--__SPRITE__-->
+<div class="viewport">
+  <main class="stage" id="stage" data-theme="dark" aria-label="Presentation">
+<!--__SLIDES__-->
+
+    <!-- Datum: the persistent hairline that carries from slide to slide (see base.css) -->
+    <svg class="datum off" id="datum" viewBox="0 0 1920 1080" aria-hidden="true">
+      <g class="dl" id="datum-ext"><line class="ext" x1="0" x2="1920" y1="0" y2="0"/></g>
+      <g class="dl" id="datum-main"><line x1="0" x2="1" y1="0" y2="0" vector-effect="non-scaling-stroke"/></g>
+      <g class="dn" id="datum-node"><path class="tk" d="M-14 0h28M0 -14v28"/><circle r="7"/></g>
+    </svg>
+
+    <!-- Heads-up display: chapter (opens the navigator), chapter rail, slide count, steps, controls -->
+    <nav class="hud" aria-label="Presentation controls">
+      <div class="rail" id="rail" role="group" aria-label="Chapters"></div>
+      <div class="count" id="count" aria-live="polite"></div>
+      <div class="stepdots" id="stepdots" role="group" aria-label="Steps in this slide"></div>
+      <div class="ctrls">
+        <button class="btn-ghost" id="btn-prev" aria-label="Previous (Left arrow)"><svg class="ic"><use href="#i-chevron-left"/></svg></button>
+        <button class="btn-ghost" id="btn-next" aria-label="Next (Right arrow or Space)"><svg class="ic"><use href="#i-chevron-right"/></svg></button>
+        <button class="btn-ghost" id="btn-toc" aria-label="Contents (G)" aria-expanded="false" aria-controls="drawer"><svg class="ic"><use href="#i-list"/></svg></button>
+        <button class="btn-ghost" id="btn-fs" aria-label="Full screen (F)"><svg class="ic i-enter"><use href="#i-maximize"/></svg><svg class="ic i-exit" style="display:none"><use href="#i-minimize"/></svg></button>
+      </div>
+    </nav>
+
+    <div class="scrim" id="scrim"></div>
+    <aside class="drawer" id="drawer" aria-label="Contents" inert>
+      <h2>Contents <button class="btn-ghost" id="btn-close" aria-label="Close contents" style="--hfg:var(--on-dark-1);--hhover:rgba(255,255,255,.1)"><svg class="ic"><use href="#i-x"/></svg></button></h2>
+      <div id="toc"></div>
+    </aside>
+  </main>
+</div>
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>

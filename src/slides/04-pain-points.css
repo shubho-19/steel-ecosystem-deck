@@ -1,0 +1,63 @@
+/* ---------- 04 · Pain points ---------- */
+.s04 .copy { left: 96px; top: 168px; width: 600px; }
+.s04 .h1 { margin-bottom: 44px; }
+.s04 .hint { font-size: 19px; color: var(--fg-3); display: flex; gap: 12px; align-items: center; }
+.s04 .hint::before { content: ""; width: 28px; height: 1px; background: var(--fg-3); }
+.s04 .rows { left: 800px; top: 150px; width: 1024px; border-bottom: 1px solid var(--line); }
+.s04 .row { display: grid; grid-template-columns: 112px 1fr; align-items: center; width: 100%; height: 126px; text-align: left; border-top: 1px solid var(--line); position: relative; padding-right: 20px; transition: background var(--t-small) ease; }
+.s04 .row::before { content: ""; position: absolute; left: 0; top: -1px; height: 2px; width: 0; background: var(--accent); transition: width 500ms var(--ease); }
+.s04 .row:hover, .s04 .row.is-open, .s04 .row:focus-visible { background: linear-gradient(90deg, rgba(217,247,239,.8), rgba(217,247,239,0) 85%); }
+.s04 .row:hover::before, .s04 .row.is-open::before { width: 100%; }
+.s04 .row h3 { font-size: 32px; line-height: 1.15; font-weight: 620; letter-spacing: -.022em; margin-bottom: 8px; color: var(--fg); }
+.s04 .x { display: grid; }
+.s04 .x > span { grid-area: 1 / 1; font-size: 20px; line-height: 1.38; transition: opacity var(--t-small) ease, transform var(--t-small) var(--ease); max-width: 760px; }
+.s04 .d { color: var(--fg-2); }
+.s04 .r { color: var(--accent-t); font-weight: 560; opacity: 0; transform: translateY(6px); }
+.s04 .row:hover .d, .s04 .row.is-open .d { opacity: 0; transform: translateY(-6px); }
+.s04 .row:hover .r, .s04 .row.is-open .r { opacity: 1; transform: none; }
+.s04 .bridge { left: 96px; bottom: 150px; width: 560px; font-size: 24px; padding-top: 22px; border-top: 1px solid var(--line); }
+.s04 .m2 .fr { stroke: var(--fg-3); }
+.s04 .row:hover .m2 .fr, .s04 .row.is-open .m2 .fr { stroke: var(--fg); }
+.s04 .mini { width: 84px; height: 84px; fill: none; stroke: var(--fg); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.s04 .mini * { transition: all 600ms var(--ease); }
+/* 1 noisy: many dots, few fit */
+.s04 .m1 .dot { fill: var(--fg-3); stroke: none; opacity: .5; transform-box: fill-box; transform-origin: center; }
+.s04 .row:hover .m1 .dot, .s04 .row.is-open .m1 .dot { opacity: .14; }
+.s04 .row:hover .m1 .hit, .s04 .row.is-open .m1 .hit { fill: var(--accent); opacity: 1; transform: scale(1.9); }
+/* 2 capability profile */
+.s04 .m2 .ph, .s04 .m2 .ln { stroke-dasharray: 2 5; opacity: .5; stroke: var(--fg-3); }
+.s04 .m2 .tg { fill: var(--accent); stroke: none; opacity: 0; }
+.s04 .row:hover .m2 .ln, .s04 .row.is-open .m2 .ln, .s04 .row:hover .m2 .ph, .s04 .row.is-open .m2 .ph { stroke-dasharray: none; opacity: 1; stroke: var(--fg); }
+.s04 .row:hover .m2 .tg, .s04 .row.is-open .m2 .tg { opacity: 1; }
+/* 3 trust shield */
+.s04 .m3 .sh { stroke-dasharray: 3 5; stroke: var(--fg-3); }
+.s04 .m3 .ck { stroke: var(--accent); stroke-width: 3.5; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.s04 .m3 .qm { stroke: var(--fg-3); }
+.s04 .row:hover .m3 .sh, .s04 .row.is-open .m3 .sh { stroke-dasharray: none; stroke: var(--fg); fill: var(--mint-100); }
+.s04 .row:hover .m3 .ck, .s04 .row.is-open .m3 .ck { stroke-dashoffset: 0; }
+.s04 .row:hover .m3 .qm, .s04 .row.is-open .m3 .qm { opacity: 0; }
+/* 4 RFQs: different shapes become one form */
+.s04 .m4 .f { transform-origin: 0 0; stroke: var(--fg-3); }
+.s04 .m4 .f1 { transform: translate(6px, 6px) rotate(-8deg) scale(.8, 1.2); }
+.s04 .m4 .f2 { transform: translate(28px, 28px) rotate(6deg) scale(.85, 1.35); }
+.s04 .m4 .f3 { transform: translate(8px, 58px) rotate(-3deg) scale(1.05, .8); }
+.s04 .row:hover .m4 .f, .s04 .row.is-open .m4 .f { stroke: var(--fg); }
+.s04 .row:hover .m4 .f1, .s04 .row.is-open .m4 .f1 { transform: translate(14px, 8px); }
+.s04 .row:hover .m4 .f2, .s04 .row.is-open .m4 .f2 { transform: translate(14px, 33px); }
+.s04 .row:hover .m4 .f3, .s04 .row.is-open .m4 .f3 { transform: translate(14px, 58px); }
+/* 5 quotes: stacked sheets become columns */
+.s04 .m5 .q { transform-origin: 0 0; stroke: var(--fg-3); }
+.s04 .m5 .hl { fill: var(--accent); stroke: none; opacity: 0; }
+.s04 .m5 .q1 { transform: translate(14px, 30px) rotate(-9deg); }
+.s04 .m5 .q2 { transform: translate(30px, 18px) rotate(5deg); }
+.s04 .m5 .q3 { transform: translate(46px, 32px) rotate(-3deg); }
+.s04 .row:hover .m5 .q, .s04 .row.is-open .m5 .q { stroke: var(--fg); }
+.s04 .row:hover .m5 .q1, .s04 .row.is-open .m5 .q1 { transform: translate(6px, 22px); }
+.s04 .row:hover .m5 .q2, .s04 .row.is-open .m5 .q2 { transform: translate(30px, 22px); }
+.s04 .row:hover .m5 .q3, .s04 .row.is-open .m5 .q3 { transform: translate(54px, 22px); }
+.s04 .row:hover .m5 .hl, .s04 .row.is-open .m5 .hl { opacity: 1; }
+/* 6 chain: broken segments become a connected run */
+.s04 .m6 .s { fill: var(--surface); stroke: var(--fg-3); transform: translateY(var(--o)); }
+.s04 .m6 .cn { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.s04 .row:hover .m6 .s, .s04 .row.is-open .m6 .s { transform: translateY(0); stroke: var(--fg); fill: var(--mint-100); }
+.s04 .row:hover .m6 .cn, .s04 .row.is-open .m6 .cn { stroke-dashoffset: 0; }
