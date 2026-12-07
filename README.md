@@ -22,7 +22,7 @@ It runs entirely in the browser: one self-contained HTML file, no server, no net
 | Deep link | `steel-ecosystem-deck.html#7.2` opens slide 7 at step 2 |
 
 Several slides reveal in steps (the step dots next to the counter show where you are).
-Interactive slides: 1 (hover, focus or tap a structural component to name it; slide 16 reuses the same drawing), 4 (hover or select a pain point), 5 (hover or select a participant), 7 (edit the parsed fields, open a supplier), 8 (click a workflow step), 9 (select a role on the plan), 12 (select any matrix cell for its evidence and source).
+Interactive slides: 1 (hover, focus or tap a structural component to name it; slide 16 reuses the same drawing), 4 (hover or select a pain point), 5 (hover or select a participant), 7 (edit the parsed fields, open a supplier), 8 (click a workflow step), 9 (select a role on the plan), 12 (select any competitor mark for its statement and source link).
 
 ## Print or export to PDF
 
@@ -61,8 +61,28 @@ Reveal system, in markup: `data-s="N"` shows an element at step N; `data-h="M"` 
 | Dashed | Illustrative or proposed. Example data, hypotheses, concepts |
 
 - **Slide 3** uses published figures from the Ministry of Steel (*An Overview of Steel Sector*, July 2026, Table 2; National Steel Policy 2017), reviewed 26 Nov 2026. The growth figure is calculated from that series. The preliminary supplier counts are no longer shown on this slide (they remain in `src/data.js`).
-- **Slide 12** lists only what each platform publicly states on pages reviewed on 26 Nov 2026, with the source for each. "Not verified" means not confirmed on those pages, not that the capability is absent. The platform column and the four differentiators are hypotheses to test.
-- **Slides 7, 8, 9** use placeholder suppliers, providers, scores and quote terms. They are labelled illustrative on the slide.
+- **Slide 12** leads with four steel and PEB sourcing gaps (restated from slide 4) and the proposed response to each; competitors appear only as small context. It lists only what each platform states on its own public pages, reviewed on 7 Dec 2026. Every "publicly stated" or "partly stated" cell links to the page that supports that specific feature (select the cell). "Not confirmed" means not confirmed in the reviewed public sources, not that the feature is absent. The platform column and the four differentiators are hypotheses to test. Sources:
+  - JSW One, post a requirement or rfq (partly stated): https://www.jswonemsme.com/
+  - SteelBazaar, post a requirement or rfq (publicly stated): https://www.steelbazaar.com/
+  - Moglix, post a requirement or rfq (partly stated): https://www.moglix.com/blog/moglix-rfq-process-order-in-bulk/
+  - IndiaMART, post a requirement or rfq (publicly stated): https://help.indiamart.com/?p=4615
+  - SteelBazaar, business verification (partly stated): https://www.steelbazaar.com/
+  - IndiaMART, business verification (partly stated): https://help.indiamart.com/knowledge-base/trustseal-pro/
+  - SteelBazaar, quote or price comparison (publicly stated): https://www.steelbazaar.com/
+  - JSW One, credit or financing (publicly stated): https://www.jswonemsme.com/credit
+  - SteelBazaar, credit or financing (publicly stated): https://www.steelbazaar.com/supply-chain-finance/?component=sbmax
+  - Moglix, credit or financing (publicly stated): https://corporate.moglix.com/our-solutions
+  - IndiaMART, credit or financing (partly stated): https://help.indiamart.com/knowledge-base/trustseal-pro/
+  - SteelBazaar, ai assistance (partly stated): https://www.steelbazaar.com/
+  - Moglix, ai assistance (partly stated): https://corporate.moglix.com/
+  - JSW One, delivery or order tracking (publicly stated): https://www.jswsteel.in/?p=4593
+  - SteelBazaar, delivery or order tracking (publicly stated): https://www.steelbazaar.com/
+  - Moglix, delivery or order tracking (publicly stated): https://corporate.moglix.com/our-solutions/procure-to-pay
+  - SteelBazaar, steel and peb-specific taxonomy (partly stated): https://www.steelbazaar.com/
+  - JSW One, project-level partner discovery (partly stated): https://www.jswsteel.in/?p=4593
+  - IndiaMART, evidence-based trust (partly stated): https://help.indiamart.com/knowledge-base/trustseal-pro/
+- **Slides 7, 8, 9** use placeholder suppliers, providers and quote terms. They are labelled illustrative on the slide. Slide 7 has no numeric match score: matches are ranked by how many of four listed signals each listing shows, and a match never confirms stock or capacity.
+- **Initial focus** (slides 5 to 9, 15, 16) is a proposed hypothesis to validate, set once in `DECK.focus` in `src/data.js`: warehouse and industrial-shed buyers and structural steel traders and stockists in Delhi NCR, connected through one structured RFQ. Everything else is framed as later expansion.
 - **Slides 13 and 15** carry no prices and no dates.
 - The platform is lead generation only. It does not guarantee availability, quality, delivery, project completion or financial credibility, and payments are undecided.
 

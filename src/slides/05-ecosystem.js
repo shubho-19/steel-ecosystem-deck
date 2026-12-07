@@ -10,6 +10,8 @@
   const under = document.getElementById('eco-under'), beam = document.getElementById('eco-beam'), lines = document.getElementById('eco-lines');
   const nodesEl = document.getElementById('eco-nodes'), pulse = document.getElementById('eco-pulse'), read = document.getElementById('eco-read');
   const byId = Object.fromEntries(E.nodes.map(n => [n.id, n]));
+  const F = DECK.focus;
+  document.getElementById('eco-focus').innerHTML = `<b>Proposed initial focus · ${F.region}</b>${F.short}.`;
   const TOP = H.y - 32, BOT = H.y + 32;   // beam flanges; BOT is the datum
   let selected = null, raf = 0;
 
@@ -43,10 +45,12 @@
     b.className = `node ${n.kind}`; b.dataset.id = n.id;
     // joint centred on n.y (flows: label above the joint; partners: below). Parties: label under the support.
     b.style.left = n.x + 'px';
-    b.style.top = (n.kind === 'party' ? BOT + 84 : n.kind === 'flow' ? n.y - 60 : n.y - 16) + 'px';
+    // later-expansion participants carry a "Later" tag (flows stack it above the label, so lift them by its height)
+    const later = n.phase === 'later', tag = later ? '<em class="ftag ftag--later">Later</em>' : '';
+    b.style.top = (n.kind === 'party' ? BOT + 84 : n.kind === 'flow' ? n.y - 60 - (later ? 36 : 0) : n.y - 16) + 'px';
     b.setAttribute('data-s', 0); b.setAttribute('data-fx', 'fade'); b.style.setProperty('--d', delay + 380);
-    b.setAttribute('aria-label', `${n.label}: ${n.gets}`);
-    b.innerHTML = n.kind === 'party' ? `<span>${n.label}</span>` : `<i class="j"></i><span>${n.label}</span>`;
+    b.setAttribute('aria-label', `${n.label}${later ? ', later expansion' : ''}: ${n.gets}`);
+    b.innerHTML = n.kind === 'party' ? `<span>${n.label}</span>` : `<i class="j"></i><span>${n.label}</span>${tag}`;
     b.addEventListener('mouseenter', () => select(n.id));
     b.addEventListener('focus', () => select(n.id));
     b.addEventListener('click', () => select(n.id));
@@ -71,7 +75,7 @@
     read.querySelector('.rd-empty').hidden = true;
     const body = read.querySelector('.rd-body'); body.hidden = false;
     body.style.animation = 'none'; void body.offsetWidth; body.style.animation = '';
-    read.querySelector('.rd-name').textContent = n.label;
+    read.querySelector('.rd-name').innerHTML = `${n.label} <span class="ftag ${n.phase === 'later' ? 'ftag--later">Later expansion' : 'ftag--now">Initial focus'}</span>`;
     read.querySelector('.rd-gets').textContent = n.gets;
     read.querySelector('.rd-brings').textContent = n.brings + ' Counterpart: ' + pair.label + '.';
     const a = attach(n), b = attach(pair);

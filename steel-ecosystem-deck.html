@@ -236,6 +236,13 @@ svg { display: block; }
 .pill--accent { color: var(--accent-t); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
 .pill--attn { color: var(--attn-t); border-color: color-mix(in srgb, var(--attn) 60%, transparent); }
 .pill--dash { border-style: dashed; }
+/* initial focus vs later expansion: small mono tags, used on slides 5-9 */
+.ftag { display: inline-flex; align-items: center; height: 24px; padding: 0 9px; font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; border: 1px solid; border-radius: 3px; vertical-align: middle; }
+.ftag--now { color: var(--accent-t); border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
+.ftag--later { color: var(--fg-3); border-color: var(--line); border-style: dashed; }
+/* the proposed initial focus, stated once per slide where it matters */
+.focus { font-size: 17px; line-height: 1.45; color: var(--fg-2); }
+.focus b { display: block; font-family: var(--mono); font-size: 12.5px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-t); margin-bottom: 4px; }
 .btn-ghost { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 8px; color: var(--hfg); transition: background var(--t-micro) ease, color var(--t-micro) ease; }
 .btn-ghost:hover { background: var(--hhover); }
 .btn-ghost .ic { width: 22px; height: 22px; }
@@ -544,6 +551,12 @@ body.print-preview .slide { position: relative; }
 .s05 .node:hover .j, .s05 .node:focus-visible .j, .s05 .node.sel .j { transform: scale(1.25); background: var(--accent); }
 .s05 .node.sel span, .s05 .node.pair span { color: var(--on-dark-1); }
 .s05 .node.pair .j { border-color: var(--orange-500); background: var(--orange-500); }
+.s05 .focus { left: 96px; top: 306px; width: 520px; color: var(--on-dark-2); }
+.s05 .focus b { color: var(--teal-500); }
+.s05 .node .ftag { font-style: normal; height: 22px; font-size: 11.5px; color: var(--on-dark-3); border-color: rgba(233,238,239,.3); }
+.s05 .rd-name .ftag { margin-left: 10px; position: relative; top: -3px; }
+.s05 .rd-name .ftag--now { color: var(--teal-500); border-color: rgba(23,190,166,.6); }
+.s05 .rd-name .ftag--later { color: var(--on-dark-3); border-color: rgba(233,238,239,.3); }
 
 /* ---------- 06 · Stakeholder ecosystem ---------- */
 .s06 .head { left: 96px; top: 150px; width: 1100px; }
@@ -554,17 +567,19 @@ body.print-preview .slide { position: relative; }
 .s06 .bub { width: 68px; height: 68px; border-radius: 50%; border: 1.5px solid var(--fg); background: var(--canvas); display: grid; place-items: center; margin: -34px 0 22px -60px; position: relative; font-size: 30px; transition: background var(--t-small) ease, color var(--t-small) ease, border-color var(--t-small) ease; }
 .s06 .bay:hover .bub { background: var(--accent); border-color: var(--accent); color: var(--navy-900); }
 .s06 .bub .ic { stroke-width: 1.6; }
-.s06 .bay h3 { font-size: 27px; line-height: 1.16; font-weight: 640; letter-spacing: -.02em; margin-bottom: 22px; min-height: 94px; }
+.s06 .bay h3 { font-size: 27px; line-height: 1.16; font-weight: 640; letter-spacing: -.02em; margin-bottom: 12px; min-height: 94px; }
 .s06 .bay ul { border-top: 1px solid var(--line); }
 .s06 .bay li { font-size: 19px; line-height: 1.32; color: var(--fg-2); padding: 13px 0; border-bottom: 1px solid var(--line-2); transition: color var(--t-small) ease; }
 .s06 .bay:hover li { color: var(--fg); }
-.s06 .bay li.explore { color: var(--fg-3); border-bottom: 0; }
-.s06 .bay li.explore i { display: inline-block; font-style: normal; font-size: 14px; font-weight: 600; padding: 2px 9px; border: 1px dashed var(--fg-3); border-radius: 10px; margin-top: 8px; }
 .s06 .span { left: 96px; top: 930px; width: 1728px; height: 1px; background: var(--fg); }
 .s06 .span::before, .s06 .span::after { content: ""; position: absolute; top: -10px; width: 1px; height: 20px; background: var(--fg); transform: rotate(35deg); }
 .s06 .span::before { left: 0; } .s06 .span::after { right: 0; }
 .s06 .span span { position: absolute; left: 50%; top: -17px; transform: translateX(-50%); background: var(--canvas); padding: 0 22px; font-size: 20px; font-weight: 600; letter-spacing: -.005em; }
 .s06 .bay-line { position: absolute; }
+.s06 .bay .ftag { margin-bottom: 14px; }
+.s06 .bay.now { border-left-color: var(--teal-500); border-left-width: 2px; }
+.s06 .ext { right: 96px; top: 150px; width: 400px; padding: 14px 18px; border: 1px dashed var(--line); font-size: 16px; line-height: 1.45; color: var(--fg-2); }
+.s06 .ext b { display: block; font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-3); margin-bottom: 4px; }
 
 /* ---------- 07 · AI-powered discovery ---------- */
 .s07 .copy { left: 96px; top: 168px; width: 540px; }
@@ -594,9 +609,13 @@ body.print-preview .slide { position: relative; }
 .s07 .nm small { font-size: 16px; font-weight: 450; color: var(--on-dark-3); margin-left: 8px; }
 .s07 .fit { font-size: 16px; color: var(--on-dark-2); margin-top: 3px; }
 .s07 .sc { text-align: right; }
-.s07 .sc b { font-size: 30px; font-weight: 400; letter-spacing: -.02em; font-feature-settings: "tnum"; }
-.s07 .sc i { display: block; height: 5px; margin-top: 8px; background: rgba(255,255,255,.12); position: relative; }
-.s07 .sc i::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--w); background: var(--accent); }
+.s07 .sc b { font-family: var(--display); font-size: 30px; font-weight: 400; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.s07 .sc b small { font-size: 18px; color: var(--on-dark-3); margin-left: 2px; }
+/* one pip per signal: found signals first (filled), then the rest (outlined), so the count reads as one bar */
+.s07 .sc .pips { display: flex; gap: 4px; justify-content: flex-end; margin-top: 8px; }
+.s07 .sc .pips i { width: 26px; height: 5px; background: var(--accent); }
+.s07 .sc .pips i.flag { background: transparent; box-shadow: inset 0 0 0 1px rgba(233,238,239,.35); }
+.s07 .method { font-size: 15px; line-height: 1.4; color: var(--on-dark-3); margin: -4px 0 14px; }
 .s07 .ev { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 26px; padding: 0 22px 0 76px; max-height: 0; overflow: hidden; opacity: 0; transition: max-height 500ms var(--ease), opacity 300ms ease, padding 500ms var(--ease); }
 .s07 li.open .ev { max-height: 150px; opacity: 1; padding-bottom: 20px; }
 .s07 .ev span { display: flex; gap: 10px; font-size: 17px; line-height: 1.35; color: var(--on-dark-2); }
@@ -611,6 +630,9 @@ body.print-preview .slide { position: relative; }
 .s07 .legend .w .ic { color: var(--attn); }
 .s07 .matches li { margin-bottom: 16px; }
 .s07 .m { padding: 22px 24px; }
+.s07 .focus { margin-top: 28px; max-width: 470px; color: var(--on-dark-2); }
+.s07 .focus b { color: var(--teal-500); }
+.s07 .legend { margin-top: 48px; }
 
 /* ---------- 08 · Tender and quotation workflow ---------- */
 .s08 .head { left: 96px; top: 150px; width: 540px; font-size: 52px; }
@@ -638,7 +660,11 @@ body.print-preview .slide { position: relative; }
 .s08 .frow .k { font-size: 18px; color: var(--fg-2); font-weight: 520; }
 .s08 .frow .val { font-weight: 560; letter-spacing: -.012em; }
 .s08 .frow .st { text-align: right; font-size: 15px; font-weight: 600; color: var(--teal-700); display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
-.s08 .frow.miss { background: repeating-linear-gradient(135deg, rgba(245,145,65,.12) 0 1px, transparent 1px 9px); outline: 1.5px dashed var(--orange-500); outline-offset: -1px; }
+/* missing rows: the dashed frame sits outside the row's text columns, so content keeps the table's alignment
+   and the border and warning icon get room on every side */
+.s08 .frow.miss { position: relative; isolation: isolate; min-height: 72px; margin: 14px 0; border-bottom-color: transparent; }
+.s08 .frow.miss + .frow.miss { margin-top: 22px; }
+.s08 .frow.miss::before { content: ''; position: absolute; inset: -6px -18px; z-index: -1; border: 1.5px dashed var(--orange-500); border-radius: 4px; background: repeating-linear-gradient(135deg, rgba(245,145,65,.12) 0 1px, transparent 1px 9px); }
 .s08 .frow.miss .val { color: var(--orange-700); font-weight: 520; font-size: 20px; }
 .s08 .frow.miss .st { color: var(--orange-700); }
 .s08 .frow.filled .val { display: flex; align-items: center; gap: 14px; }
@@ -769,40 +795,60 @@ body.print-preview .slide { position: relative; }
 .s11 .nd.ext { width: 132px; margin-left: -66px; }
 .s11 .split { top: 790px; }
 
-/* ---------- 12 · Competitive landscape ---------- */
-.s12 .head { left: 96px; top: 150px; width: 600px; font-size: 48px; }
-.s12 .legend { left: 96px; top: 392px; display: grid; gap: 10px; font-size: 18px; color: var(--fg-2); }
-.s12 .legend div { display: flex; align-items: center; gap: 14px; }
-.s12 .readout { left: 96px; top: 604px; width: 560px; min-height: 270px; border-top: 2px solid var(--fg); padding-top: 22px; }
-.s12 .readout .rk { font-size: 26px; font-weight: 620; letter-spacing: -.02em; line-height: 1.2; margin-bottom: 14px; }
-.s12 .readout .rk span { display: block; font-size: 18px; font-weight: 520; color: var(--fg-2); letter-spacing: 0; margin-top: 4px; }
-.s12 .readout .st { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; margin-bottom: 14px; }
-.s12 .readout p { font-size: 19px; line-height: 1.45; color: var(--fg-2); }
-.s12 .readout .src { font-size: 15px; color: var(--fg-3); margin-top: 12px; word-break: break-word; }
-.s12 .table { left: 744px; top: 142px; width: 1080px; }
-.s12 .hdr, .s12 .row { display: grid; grid-template-columns: 320px repeat(5, 152px); align-items: center; }
-.s12 .hdr { height: 84px; border-bottom: 2px solid var(--fg); }
-.s12 .hdr span { text-align: center; font-size: 19px; line-height: 1.2; }
-.s12 .hdr b { display: block; font-weight: 640; letter-spacing: -.01em; }
-.s12 .hdr i { display: block; font-style: normal; font-size: 14px; color: var(--teal-700); font-weight: 600; margin-top: 2px; }
-.s12 .grp h3 { height: 46px; display: flex; align-items: flex-end; padding-bottom: 8px; font-size: 16px; font-weight: 640; color: var(--fg-2); border-bottom: 1px solid var(--line); }
-.s12 .grp.g1 h3 { color: var(--teal-700); }
-.s12 .row { height: 58px; border-bottom: 1px solid var(--line-2); transition: opacity 400ms ease; }
-.s12 .lab { font-size: 19px; font-weight: 520; letter-spacing: -.005em; }
-.s12 .cell { height: 58px; display: grid; place-items: center; position: relative; }
-.s12 .cell.us, .s12 .hdr .us { background: rgba(217,247,239,.8); }
-.s12 .cell::after { content: ""; position: absolute; inset: 7px 14px; border-radius: 6px; border: 2px solid transparent; transition: border-color 160ms ease, background 160ms ease; }
-.s12 .cell:hover::after { background: rgba(15,29,48,.05); }
-.s12 .cell.sel::after { border-color: var(--navy-900); }
-.s12.st1 .g0 .row { opacity: .38; }
-.s12.st1 .g1 .row { background: rgba(23,190,166,.06); }
-.s12 .g { display: inline-block; width: 22px; height: 22px; border-radius: 50%; flex: none; position: relative; z-index: 1; }
+/* ---------- 12 · Competitive landscape: gaps and our response first, competitors as context ---------- */
+.s12 .head { left: 96px; top: 150px; width: 1060px; font-size: 52px; }
+.s12 .sub { left: 96px; top: 282px; width: 1000px; font-size: 20px; line-height: 1.45; color: var(--fg-2); }
+
+/* readout, top right: the key by default, a sourced competitor statement on selection */
+.s12 .readout { left: 1290px; top: 142px; width: 534px; min-height: 190px; border-top: 2px solid var(--fg); padding-top: 14px; }
+.s12 .readout h2 { font-family: var(--mono); font-size: 12.5px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-3); margin-bottom: 10px; }
+.s12 .readout .key { display: grid; gap: 6px; font-size: 16px; color: var(--fg-2); }
+.s12 .readout .key li { display: flex; align-items: center; gap: 12px; }
+.s12 .readout .rk { font-size: 20px; font-weight: 620; letter-spacing: -.015em; line-height: 1.2; margin-bottom: 8px; }
+.s12 .readout .rk span { display: block; font-size: 16px; font-weight: 500; color: var(--fg-2); letter-spacing: 0; margin-top: 2px; }
+.s12 .readout .st { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+.s12 .readout p { font-size: 15.5px; line-height: 1.4; color: var(--fg-2); }
+.s12 .readout .src { font-size: 14px; color: var(--fg-3); margin-top: 8px; word-break: break-word; }
+.s12 .readout .src a { font-family: var(--mono); font-size: 13.5px; color: var(--teal-700); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--teal-700) 40%, transparent); text-underline-offset: 3px; }
+.s12 .readout .src a:hover { text-decoration-color: currentColor; }
+
+/* the story: gap | proposed response (emphasised) | reviewed competitor context (quiet) */
+.s12 .gaps { left: 96px; top: 368px; width: 1728px; }
+.s12 .gh, .s12 .gr { display: grid; grid-template-columns: 480px 760px 1fr; column-gap: 32px; }
+.s12 .gh { padding-bottom: 10px; border-bottom: 2px solid var(--fg); font-family: var(--mono); font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-3); }
+.s12 .gh span:nth-child(2) { color: var(--teal-700); padding-left: 24px; }
+.s12 .gr { min-height: 98px; border-bottom: 1px solid var(--line-2); align-items: center; }
+.s12 .gap { display: grid; grid-template-columns: 40px 1fr; font-size: 17.5px; line-height: 1.4; color: var(--fg-2); padding: 12px 0; }
+.s12 .gap b { font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--fg-3); padding-top: 4px; }
+.s12 .resp { align-self: stretch; padding: 12px 24px; background: rgba(217,247,239,.75); display: flex; flex-direction: column; justify-content: center; }
+.s12 .resp h3 { font-family: var(--display); font-size: 23px; font-weight: 600; letter-spacing: -.015em; display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.s12 .resp p { font-size: 17px; line-height: 1.4; color: var(--fg); }
+.s12 .ctx { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; }
+
+/* competitor marks: small, muted, clickable */
+.s12 .cm { display: flex; align-items: center; gap: 9px; height: 30px; padding: 0 8px; margin-left: -8px; border-radius: 5px; font-size: 14.5px; color: var(--fg-3); text-align: left; transition: background 160ms ease, color 160ms ease; }
+.s12 .cm:hover, .s12 .dot:hover { background: rgba(16,31,50,.05); color: var(--fg); }
+.s12 .cm.sel, .s12 .dot.sel { box-shadow: inset 0 0 0 1.5px var(--navy-900); color: var(--fg); }
+
+/* baseline strip */
+.s12 .base { left: 96px; top: 846px; width: 1728px; }
+.s12 .base h2 { font-family: var(--mono); font-size: 12.5px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-3); margin-bottom: 8px; }
+.s12 .bl { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--line); }
+.s12 .bf { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 14px 8px 0; border-right: 1px solid var(--line-2); margin-right: 14px; }
+.s12 .bf:last-child { border-right: 0; }
+.s12 .bfl { font-size: 14.5px; color: var(--fg-2); line-height: 1.25; }
+.s12 .bfm { display: flex; gap: 0; flex: none; }
+.s12 .dot { width: 24px; height: 26px; display: grid; place-items: center; border-radius: 4px; }
+.s12 .bk { font-size: 13px; color: var(--fg-3); margin-top: 6px; }
+
+/* status glyphs */
+.s12 .g { display: inline-block; width: 14px; height: 14px; border-radius: 50%; flex: none; }
 .s12 .g-s { background: var(--teal-700); }
-.s12 .g-p { border: 2.5px solid var(--teal-700); background: linear-gradient(90deg, var(--teal-700) 50%, transparent 50%); }
-.s12 .g-n { border: 2px dashed var(--fg-3); }
-.s12 .g-x { width: 18px; height: 3px; border-radius: 2px; background: var(--fg-3); }
-.s12 .g-h { border-radius: 3px; width: 17px; height: 17px; transform: rotate(45deg); border: 2.5px solid var(--teal-700); background: var(--mint-100); }
-.s12 .readout .g { width: 18px; height: 18px; } .s12 .readout .g-h { width: 14px; height: 14px; } .s12 .readout .g-x { width: 16px; height: 3px; }
+.s12 .g-p { border: 2px solid var(--teal-700); background: linear-gradient(90deg, var(--teal-700) 50%, transparent 50%); }
+.s12 .g-n { border: 1.5px dashed var(--fg-3); }
+.s12 .g-x { width: 12px; height: 2.5px; border-radius: 2px; background: var(--fg-3); }
+.s12 .readout .g { width: 16px; height: 16px; }
+.s12 .dot .g { width: 12px; height: 12px; }
 
 /* ---------- 13 · Business model: levers rise like a staircase ---------- */
 .s13 .head { left: 96px; top: 150px; width: 1000px; }
@@ -1090,6 +1136,8 @@ body.print-preview .slide { position: relative; }
 <section class="slide s05" data-theme="dark" data-chapter="Product &amp; Ecosystem" data-title="The proposed ecosystem" data-steps="0" data-datum="632" data-datum-span="96 1824" data-n="5" aria-label="Slide 5: The proposed ecosystem"><header class="top"><div class="brand"><svg viewBox="0 0 34 28" aria-hidden="true"><path d="M4 25V12.5L17 4l13 8.5V25" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="4" cy="25" r="2.4" fill="currentColor"/><circle cx="30" cy="25" r="2.4" fill="currentColor"/><circle cx="17" cy="4" r="2.4" fill="currentColor"/></svg><span>Steel &amp; PEB Ecosystem</span></div><div class="chapter">Product &amp; Ecosystem</div></header>
   <h1 class="abs h1 head" data-s="0" data-role="lead" style="--d:80">One workflow layer connects every participant in a project.</h1>
 
+  <p class="abs focus" id="eco-focus" data-s="0" data-role="deco" style="--d:1700"></p>
+
   <div class="abs readout" id="eco-read" aria-live="polite" data-s="0" data-role="deco" style="--d:1600">
     <p class="rd-empty">Point at a participant to see what they gain, what they bring and who they meet across the layer.</p>
     <div class="rd-body" hidden>
@@ -1108,12 +1156,13 @@ body.print-preview .slide { position: relative; }
   <p class="abs beam-t" id="eco-beam-t" data-s="0" data-fx="fade" style="--d:700">AI matching and workflow layer</p>
   <div id="eco-nodes"></div>
 
-  <p class="foot">The platform facilitates introductions, tenders and quotations. Buyers and sellers negotiate, contract, pay and deliver independently.</p>
+  <p class="foot">Proposed design. The initial focus is a hypothesis to validate; participants marked “Later” join in expansion phases. The platform facilitates introductions, tenders and quotations. Buyers and sellers negotiate, contract, pay and deliver independently.</p>
 </section>
 
 <section class="slide s06" data-theme="light" data-chapter="Product &amp; Ecosystem" data-title="Stakeholder ecosystem" data-steps="0" data-n="6" aria-label="Slide 6: Stakeholder ecosystem"><header class="top"><div class="brand"><svg viewBox="0 0 34 28" aria-hidden="true"><path d="M4 25V12.5L17 4l13 8.5V25" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="4" cy="25" r="2.4" fill="currentColor"/><circle cx="30" cy="25" r="2.4" fill="currentColor"/><circle cx="17" cy="4" r="2.4" fill="currentColor"/></svg><span>Steel &amp; PEB Ecosystem</span></div><div class="chapter">Product &amp; Ecosystem</div></header>
   <h1 class="abs h1 head" data-s="0" style="--d:100">One project, six kinds of business.</h1>
-  <p class="abs lead sub" data-s="0" style="--d:300">From materials to insurance, the platform serves the whole value chain.</p>
+  <p class="abs lead sub" data-s="0" style="--d:300">Designed for the whole value chain. It starts with steel and material suppliers.</p>
+  <p class="abs ext" data-s="0" data-fx="fade" style="--d:1300"><b>Possible future extension</b>Inspection, testing and certification. Not one of the six; to be explored after launch.</p>
   <div class="abs bays" id="st-bays"></div>
   <div class="abs span" data-s="0" style="--d:1100"><span>One turnkey project</span></div>
 </section>
@@ -1123,9 +1172,10 @@ body.print-preview .slide { position: relative; }
     <h1 class="h1" data-s="0" style="--d:100">Search that understands the requirement, not just the keywords.</h1>
     <p class="lead" data-s="0" style="--d:400">AI suggests. The buyer reviews, edits and decides.</p>
     <div class="keyrow" data-s="0" style="--d:600"><span class="key key--dash"><i></i>Illustrative supplier data</span></div>
+    <p class="focus" id="ai-focus" data-s="0" data-role="deco" style="--d:800"></p>
     <div class="legend" data-s="2" data-fx="fade" style="--d:1000">
       <div><svg class="ic"><use href="#i-circle-check"/></svg><span>Signal found in the supplier's listing or profile</span></div>
-      <div class="w"><svg class="ic"><use href="#i-triangle-alert"/></svg><span>Not yet confirmed. Ask the supplier.</span></div>
+      <div class="w"><svg class="ic"><use href="#i-triangle-alert"/></svg><span>Not shown in the listing. Ask the supplier.</span></div>
     </div>
   </div>
 
@@ -1141,10 +1191,11 @@ body.print-preview .slide { position: relative; }
       </div>
       <div class="matches">
         <h2 data-s="2">Ranked matches <span class="pill pill--dash">Illustrative</span></h2>
+        <p class="method" data-s="2" data-fx="fade" style="--d:100">Ranked by how many of four signals each listing shows: product, service area, stated lead time, GST check. No hidden weighting.</p>
         <ul id="ai-matches"></ul>
       </div>
     </div>
-    <p class="ui-foot" data-s="2" data-fx="fade" style="--d:900">Availability, price and lead time are confirmed by each supplier. Scores are illustrative.</p>
+    <p class="ui-foot" data-s="2" data-fx="fade" style="--d:900">A match means the listing fits the requirement. Stock, capacity, price and delivery are confirmed only by the supplier, before it quotes.</p>
   </div>
 </section>
 
@@ -1175,7 +1226,7 @@ body.print-preview .slide { position: relative; }
     <section class="view" data-s="3" data-h="4" data-fx="fade">
       <h3 class="vt">Sent to relevant sellers <span class="pill">Platform</span></h3>
       <svg class="fan" viewBox="0 0 1096 560" id="wf-fan" aria-hidden="true"></svg>
-      <p class="vnote">Matched on category, service area and stated capacity. Sellers decide whether to respond.</p>
+      <p class="vnote">Matched on category and service area. Each seller confirms stock and capacity before quoting, and decides whether to respond.</p>
     </section>
 
     <section class="view" data-s="4" data-h="5" data-fx="fade">
@@ -1190,14 +1241,14 @@ body.print-preview .slide { position: relative; }
       <div class="status"><svg class="ic"><use href="#i-scale"/></svg>AI highlights the differences. The buyer decides and negotiates directly.</div>
     </section>
   </div>
-  <p class="foot">Illustrative example. Supplier names and terms are placeholders.</p>
+  <p class="foot">Illustrative example of the proposed initial use case: a structural steel RFQ for a warehouse project in Delhi NCR. Supplier names and terms are placeholders.</p>
 </section>
 
 <section class="slide s09" data-theme="dark" data-chapter="Product &amp; Ecosystem" data-title="Turnkey project matching" data-steps="2" data-n="9" aria-label="Slide 9: Turnkey project matching"><header class="top"><div class="brand"><svg viewBox="0 0 34 28" aria-hidden="true"><path d="M4 25V12.5L17 4l13 8.5V25" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="4" cy="25" r="2.4" fill="currentColor"/><circle cx="30" cy="25" r="2.4" fill="currentColor"/><circle cx="17" cy="4" r="2.4" fill="currentColor"/></svg><span>Steel &amp; PEB Ecosystem</span></div><div class="chapter">Product &amp; Ecosystem</div></header>
   <h1 class="abs h1 head" data-s="0" style="--d:100">One project brief becomes a coordinated shortlist.</h1>
 
   <div class="abs brief" data-s="0" data-h="2" data-fx="fade" style="--d:350">
-    <h2>Project brief <span class="pill pill--dash">Illustrative</span></h2>
+    <h2>Project brief <span class="pill pill--dash">Illustrative</span><span class="ftag ftag--later">Later expansion</span></h2>
     <dl>
       <div><dt>Project</dt><dd>Industrial warehouse</dd></div>
       <div><dt>Size</dt><dd class="num">50,000 sq. ft.</dd></div>
@@ -1211,7 +1262,7 @@ body.print-preview .slide { position: relative; }
 
   <svg class="art" id="tk-svg" viewBox="0 0 1920 1080" width="1920" height="1080" aria-hidden="true" style="left:0;top:0"></svg>
   <div class="abs chips" id="tk-chips"></div>
-  <p class="foot">Illustrative plan, not to scale. Providers shown are placeholders. Each provider confirms its own availability and budget.</p>
+  <p class="foot">Proposed for phase 2 (ecosystem expansion), after the initial steel RFQ focus is validated. Illustrative plan, not to scale. Providers shown are placeholders. Each provider confirms its own availability and budget.</p>
 </section>
 
 <section class="slide s10" data-theme="light" data-chapter="Product &amp; Ecosystem" data-title="Trust and verification" data-steps="2" data-n="10" aria-label="Slide 10: Trust and verification"><header class="top"><div class="brand"><svg viewBox="0 0 34 28" aria-hidden="true"><path d="M4 25V12.5L17 4l13 8.5V25" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="4" cy="25" r="2.4" fill="currentColor"/><circle cx="30" cy="25" r="2.4" fill="currentColor"/><circle cx="17" cy="4" r="2.4" fill="currentColor"/></svg><span>Steel &amp; PEB Ecosystem</span></div><div class="chapter">Product &amp; Ecosystem</div></header>
@@ -1271,18 +1322,17 @@ body.print-preview .slide { position: relative; }
   <p class="foot">Lead generation only. Payment handling is undecided and not in the initial scope. The platform does not guarantee availability, quality, delivery, project completion or financial credibility.</p>
 </section>
 
-<section class="slide s12" data-theme="light" data-chapter="Business &amp; Research" data-title="Competitive landscape" data-steps="1" data-n="12" aria-label="Slide 12: Competitive landscape"><header class="top"><div class="brand"><svg viewBox="0 0 34 28" aria-hidden="true"><path d="M4 25V12.5L17 4l13 8.5V25" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="4" cy="25" r="2.4" fill="currentColor"/><circle cx="30" cy="25" r="2.4" fill="currentColor"/><circle cx="17" cy="4" r="2.4" fill="currentColor"/></svg><span>Steel &amp; PEB Ecosystem</span></div><div class="chapter">Business &amp; Research</div></header>
-  <h1 class="abs h1 head" data-s="0" style="--d:100">Four ways we propose to differ. Each is still a hypothesis.</h1>
-  <div class="abs legend" data-s="0" data-fx="fade" style="--d:400" aria-label="Key">
-    <div><i class="g g-s"></i>Publicly stated</div>
-    <div><i class="g g-p"></i>Partly stated</div>
-    <div><i class="g g-n"></i>Not verified</div>
-    <div><i class="g g-x"></i>Outside initial scope</div>
-    <div><i class="g g-h"></i>Proposed</div>
-  </div>
+<section class="slide s12" data-theme="light" data-chapter="Business &amp; Research" data-title="Competitive landscape" data-steps="0" data-n="12" aria-label="Slide 12: Competitive landscape"><header class="top"><div class="brand"><svg viewBox="0 0 34 28" aria-hidden="true"><path d="M4 25V12.5L17 4l13 8.5V25" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="4" cy="25" r="2.4" fill="currentColor"/><circle cx="30" cy="25" r="2.4" fill="currentColor"/><circle cx="17" cy="4" r="2.4" fill="currentColor"/></svg><span>Steel &amp; PEB Ecosystem</span></div><div class="chapter">Business &amp; Research</div></header>
+  <h1 class="abs h1 head" data-s="0" data-role="lead" style="--d:100">Four gaps in steel and PEB sourcing, and how we propose to close them.</h1>
+  <p class="abs sub" data-s="0" style="--d:300">Each response is a proposal to test. Competitors appear only as context, from their own public pages.</p>
+
+  <!-- readout: the key by default; a competitor's sourced statement when one is selected -->
   <div class="abs readout" id="cm-out" aria-live="polite"></div>
-  <div class="abs table" id="cm-table"></div>
-  <p class="foot">Public pages reviewed on 26 Nov 2026. “Not verified” means not confirmed on those pages, not that a capability is absent. Select any cell for the evidence.</p>
+
+  <div class="abs gaps" id="cm-gaps"></div>
+  <div class="abs base" id="cm-base"></div>
+
+  <p class="foot">Competitors’ own public pages, reviewed 7 Dec 2026; full source list in the README. “Not confirmed” means not confirmed in the reviewed public sources. It is not the same as “not offered”.</p>
 </section>
 
 <section class="slide s13" data-theme="mint" data-chapter="Business &amp; Research" data-title="Business model" data-steps="1" data-n="13" aria-label="Slide 13: Business model"><header class="top"><div class="brand"><svg viewBox="0 0 34 28" aria-hidden="true"><path d="M4 25V12.5L17 4l13 8.5V25" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="4" cy="25" r="2.4" fill="currentColor"/><circle cx="30" cy="25" r="2.4" fill="currentColor"/><circle cx="17" cy="4" r="2.4" fill="currentColor"/></svg><span>Steel &amp; PEB Ecosystem</span></div><div class="chapter">Business &amp; Research</div></header>
@@ -1315,7 +1365,7 @@ body.print-preview .slide { position: relative; }
 <section class="slide s16" data-theme="dark" data-chapter="Go-to-market" data-title="Closing" data-steps="0" data-datum="956" data-datum-span="96 1824" data-n="16" aria-label="Slide 16: Closing"><header class="top"><div class="brand"><svg viewBox="0 0 34 28" aria-hidden="true"><path d="M4 25V12.5L17 4l13 8.5V25" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="4" cy="25" r="2.4" fill="currentColor"/><circle cx="30" cy="25" r="2.4" fill="currentColor"/><circle cx="17" cy="4" r="2.4" fill="currentColor"/></svg><span>Steel &amp; PEB Ecosystem</span></div><div class="chapter">Go-to-market</div></header>
   <!-- bookend: the cover's warehouse, now mostly closed in -->
   <svg class="art cl-art" viewBox="0 0 1920 1080" aria-hidden="true"><g id="cl-g"></g></svg>
-  <h1 class="abs stmt" data-s="0" data-role="lead" style="--d:200">Making Industrial Procurement More Intelligent, Connected and Accessible.</h1>
+  <h1 class="abs stmt" data-s="0" data-role="lead" style="--d:200">Turning every steel and PEB requirement into comparable quotes from verified suppliers.</h1>
   <div class="abs next">
     <h2 class="mono" data-s="0" data-role="deco" style="--d:900">Next: validate before scaling</h2>
     <ul id="cl-next"></ul>
@@ -1665,6 +1715,21 @@ body.print-preview .slide { position: relative; }
    Nothing here is invented: published figures cite their source; preliminary
    figures come from the original Steel MART presentation and are NOT verified.
    ========================================================================== */
+/* Slide 12 sources: each page directly supports the cells that cite it (reviewed 7 Dec 2026). */
+const NV = 'Not confirmed in the public sources reviewed. This does not mean the feature is absent.';
+const SRC = {
+  jsw: 'https://www.jswsteel.in/?p=4593',
+  jswHome: 'https://www.jswonemsme.com/',
+  jswCredit: 'https://www.jswonemsme.com/credit',
+  sb: 'https://www.steelbazaar.com/',
+  sbFin: 'https://www.steelbazaar.com/supply-chain-finance/?component=sbmax',
+  mogRfq: 'https://www.moglix.com/blog/moglix-rfq-process-order-in-bulk/',
+  mogHome: 'https://corporate.moglix.com/',
+  mogSol: 'https://corporate.moglix.com/our-solutions',
+  mogP2p: 'https://corporate.moglix.com/our-solutions/procure-to-pay',
+  imBuy: 'https://help.indiamart.com/?p=4615',
+  imTrust: 'https://help.indiamart.com/knowledge-base/trustseal-pro/',
+};
 window.DECK = {
   reviewed: '26 Nov 2026',
 
@@ -1692,28 +1757,37 @@ window.DECK = {
 
   /* ---- Slide 5: ecosystem as a beam. hub = beam centre; parties are its supports at y = hub.y,
           flows hang above the beam, partners below. x/y are slide coordinates of each joint. ---- */
+  /* ---- Proposed initial focus (a hypothesis to validate, not a decision). Slides 5-9, 15 and 16 read from it. ---- */
+  focus: {
+    region: 'Delhi NCR',
+    buyer: 'Contractors and project owners building warehouses and industrial sheds',
+    supplier: 'Structural steel traders and stockists',
+    useCase: 'One structured RFQ that returns comparable quotes',
+    short: 'Warehouse and industrial-shed buyers and structural steel traders, connected through one structured RFQ',
+  },
+
   ecosystem: {
     hub: { x: 960, y: 600, x0: 300, x1: 1620 },
     nodes: [
-      { id: 'buyers',    label: 'Buyers',            icon: 'search',     x: 300,  y: 600, r: 58, kind: 'party',
+      { id: 'buyers', phase: 'initial',    label: 'Buyers',            icon: 'search',     x: 300,  y: 600, r: 58, kind: 'party',
         gets: 'Plain-language search, structured requirements and an explained shortlist.',
         brings: 'Requirements, tenders and project briefs.', pair: 'sellers' },
-      { id: 'sellers',   label: 'Sellers',           icon: 'factory',    x: 1620, y: 600, r: 58, kind: 'party',
+      { id: 'sellers', phase: 'initial',   label: 'Sellers',           icon: 'factory',    x: 1620, y: 600, r: 58, kind: 'party',
         gets: 'A structured profile and relevant enquiries matched to their capability.',
         brings: 'Catalogues, capacity, credentials and quotations.', pair: 'buyers' },
-      { id: 'tenders',   label: 'Tenders',           icon: 'file-text',  x: 760,  y: 430, r: 46, kind: 'flow',
+      { id: 'tenders', phase: 'initial',   label: 'Tenders',           icon: 'file-text',  x: 760,  y: 430, r: 46, kind: 'flow',
         gets: 'Requirements structured into reviewable RFQs, with missing details flagged.',
         brings: 'A common format that makes quotations comparable.', pair: 'sellers' },
-      { id: 'projects',  label: 'Projects',          icon: 'building-2', x: 1160, y: 430, r: 46, kind: 'flow',
+      { id: 'projects', phase: 'later',  label: 'Projects',          icon: 'building-2', x: 1160, y: 430, r: 46, kind: 'flow',
         gets: 'A project brief turned into a coordinated shortlist of partners.',
         brings: 'Scope, location and timeline for matching.', pair: 'services' },
-      { id: 'logistics', label: 'Logistics',         icon: 'truck',      x: 700,  y: 780, r: 46, kind: 'partner',
+      { id: 'logistics', phase: 'later', label: 'Logistics',         icon: 'truck',      x: 700,  y: 780, r: 46, kind: 'partner',
         gets: 'Visibility to projects that need haulage, cranes, hydras and scaffolding.',
         brings: 'Transport and equipment capacity.', pair: 'buyers' },
-      { id: 'finance',   label: 'Finance',           icon: 'landmark',   x: 960,  y: 780, r: 46, kind: 'partner',
+      { id: 'finance', phase: 'later',   label: 'Finance',           icon: 'landmark',   x: 960,  y: 780, r: 46, kind: 'partner',
         gets: 'Introductions to businesses and projects that need finance or insurance.',
         brings: 'Finance and insurance offers. No payment handling by the platform.', pair: 'buyers' },
-      { id: 'services',  label: 'Service providers', icon: 'pencil-ruler', x: 1220, y: 780, r: 46, kind: 'partner',
+      { id: 'services', phase: 'later',  label: 'Service providers', icon: 'pencil-ruler', x: 1220, y: 780, r: 46, kind: 'partner',
         gets: 'Discovery by project fit: architects, designers, engineers, MEP and civil contractors.',
         brings: 'Expertise and project experience.', pair: 'projects' },
     ],
@@ -1721,6 +1795,7 @@ window.DECK = {
 
   /* ---- Slide 12: competitor matrix. state: s=stated, p=partly stated, n=not verified, x=out of initial scope, h=proposed ---- */
   competitors: {
+    reviewed: '7 Dec 2026',
     cols: [
       { id: 'jsw', name: 'JSW One' },
       { id: 'sb',  name: 'SteelBazaar' },
@@ -1728,75 +1803,72 @@ window.DECK = {
       { id: 'im',  name: 'IndiaMART' },
       { id: 'us',  name: 'This platform', sub: 'proposed' },
     ],
-    sources: {
-      jsw: 'jswsteel.in/?p=4593 (JSW One Platforms)',
-      sb:  'steelbazaar.com',
-      mog: 'corporate.moglix.com; moglix.com/blog/moglix-rfq-process-order-in-bulk',
-      im:  'help.indiamart.com (BuyLead; TrustSEAL Pro)',
-    },
+    /* Each "s" (publicly stated) or "p" (partly stated) cell is [status, note, source URL]: the page that
+       directly supports that specific feature. "n" = not confirmed in the public sources reviewed,
+       which does not mean the feature is absent. */
     groups: [
       { title: 'What each platform publicly states', rows: [
         { label: 'Post a requirement or RFQ', cells: {
-          jsw: ['n', 'Not verified from the public pages reviewed.'],
-          sb:  ['p', 'States that sourcing "starts with a simple RFQ".'],
-          mog: ['p', 'Describes an RFQ ("Bulk Order Query"). Requests are submitted manually and executives quote within 24 hours.'],
-          im:  ['s', 'Describes BuyLeads: purchase requirements sent by buyers and routed to relevant suppliers.'],
+          jsw: ['p', 'Shows a "Get a quote for your material requirement" option. How a request is handled is not described.', SRC.jswHome],
+          sb:  ['s', 'States that sourcing "starts with a simple RFQ".', SRC.sb],
+          mog: ['p', 'A 2018 blog post describes an RFQ ("Bulk Order Query") that Moglix executives review and quote within 24 hours. Not a multi-supplier RFQ.', SRC.mogRfq],
+          im:  ['s', 'Buyers post a requirement and IndiaMART "will connect you with relevant suppliers".', SRC.imBuy],
           us:  ['h', 'Guided or free-text requirement, structured by AI and confirmed by the buyer before it is sent.'] } },
         { label: 'Business verification', cells: {
-          jsw: ['n', 'Not verified from the public pages reviewed.'],
-          sb:  ['p', 'Describes a "verified" supplier database. The verification method is not stated on the page.'],
-          mog: ['n', 'Not verified from the public pages reviewed.'],
-          im:  ['p', 'TrustSEAL Pro lists GST validation via OTP, bank account name verification and a video verification call.'],
+          jsw: ['n', NV],
+          sb:  ['p', 'Refers to a "verified database of sources". The verification method is not stated.', SRC.sb],
+          mog: ['n', NV],
+          im:  ['p', 'TrustSEAL Pro, a paid seller programme, lists GST validation via OTP, bank account name verification and a video verification call.', SRC.imTrust],
           us:  ['h', 'GST plus additional business verification. GST confirms registration information only.'] } },
         { label: 'Quote or price comparison', cells: {
-          jsw: ['n', 'Not verified from the public pages reviewed.'],
-          sb:  ['p', 'States that the platform "compares pricing data from different suppliers".'],
-          mog: ['n', 'The RFQ page reviewed does not mention quote comparison.'],
-          im:  ['n', 'Not verified from the public pages reviewed.'],
+          jsw: ['n', NV],
+          sb:  ['s', 'States that the platform "compares pricing data from different suppliers".', SRC.sb],
+          mog: ['n', NV],
+          im:  ['n', NV],
           us:  ['h', 'Side-by-side quotes that surface differences in scope, price, freight, taxes, lead time, validity and exclusions.'] } },
         { label: 'Credit or financing', cells: {
-          jsw: ['s', 'States that JSW One MSME offers access to credit, and lists financing among its solutions.'],
-          sb:  ['s', 'States "credit support facilitation".'],
-          mog: ['s', 'Lists supply-chain financing (EXIM, channel financing, invoice discounting).'],
-          im:  ['n', 'Not verified from the public pages reviewed.'],
+          jsw: ['s', 'Its credit page describes channel finance and buy-now-pay-later credit facilities.', SRC.jswCredit],
+          sb:  ['s', 'Its SB InstaFin page lists sales invoice discounting and purchase invoice financing.', SRC.sbFin],
+          mog: ['s', 'Lists supply-chain financing: EXIM, channel financing and invoice discounting.', SRC.mogSol],
+          im:  ['p', 'Its TrustSEAL Pro page lists "Business Loans" among the programme features. No terms or providers are given.', SRC.imTrust],
           us:  ['h', 'Finance and insurance partners are discoverable. The platform does not handle payments.'] } },
         { label: 'AI assistance', cells: {
-          jsw: ['n', 'Not verified from the public pages reviewed.'],
-          sb:  ['p', 'Describes itself as an "AI-powered B2B steel marketplace". What the AI does is not described on the page.'],
-          mog: ['p', 'Cognilix is described as "AI-Led Solutions" for enterprise procurement, including Spend and RFQ Analytics.'],
-          im:  ['n', 'Not verified from the public pages reviewed.'],
+          jsw: ['n', NV],
+          sb:  ['p', 'Calls itself an "AI-powered B2B steel marketplace" whose AI reviews its supplier database for discovery and price evaluation. No method or results are shown.', SRC.sb],
+          mog: ['p', 'Lists Cognilix under "AI-Led Solutions", including Spend and RFQ Analytics. The detail is on a separate site that was not reviewed.', SRC.mogHome],
+          im:  ['n', NV],
           us:  ['h', 'Requirement understanding and supplier matching, with the evidence behind each recommendation.'] } },
         { label: 'Delivery or order tracking', cells: {
-          jsw: ['s', 'States that JSW One MSME offers order tracking.'],
-          sb:  ['s', 'States location-based delivery and tracking of the process.'],
-          mog: ['s', 'Lists tech-enabled track and trace.'],
-          im:  ['n', 'Not verified from the public pages reviewed.'],
+          jsw: ['s', 'States that JSW One MSME offers "order tracking".', SRC.jsw],
+          sb:  ['s', 'States location-based delivery and "tracking of the entire process".', SRC.sb],
+          mog: ['s', 'Lists "Shipment & Logistics Tracking" in its procure-to-pay solution.', SRC.mogP2p],
+          im:  ['n', NV],
           us:  ['x', 'Outside the initial scope. Buyers and sellers handle delivery themselves.'] } },
       ] },
       { title: 'Where we propose to differentiate (hypotheses to test)', rows: [
-        { label: 'Steel and PEB-specific taxonomy', cells: {
-          jsw: ['n', 'Not verified from the public pages reviewed.'],
-          sb:  ['p', 'Positions itself as a steel marketplace and lists steel-related categories. PEB depth is not verified.'],
-          mog: ['n', 'Not verified from the public pages reviewed.'],
-          im:  ['n', 'Not verified from the public pages reviewed.'],
+        { label: 'Steel and PEB-specific taxonomy', gap: 'Listings are noisy and every enquiry arrives in a different shape, so few results match the actual requirement.', cells: {
+          jsw: ['n', NV],
+          sb:  ['p', 'Lists structural steel, girders, trusses, purlins and roofing systems. PEB is not a product category on the pages reviewed.', SRC.sb],
+          mog: ['n', NV],
+          im:  ['n', NV],
           us:  ['h', 'Technical categories, grades, sections and PEB components captured as structured data.'] } },
-        { label: 'Explainable AI matching', cells: {
-          jsw: ['n', 'Not verified from the public pages reviewed.'],
-          sb:  ['n', 'Not verified from the public pages reviewed.'],
-          mog: ['n', 'Not verified from the public pages reviewed.'],
-          im:  ['n', 'Not verified from the public pages reviewed.'],
+        { label: 'Explainable AI matching', gap: 'Profiles describe a company, not what it can supply or build.', cells: {
+          jsw: ['n', NV],
+          sb:  ['n', NV],
+          mog: ['n', NV],
+          im:  ['n', NV],
           us:  ['h', 'Each recommendation shows its evidence and flags missing or stale information.'] } },
-        { label: 'Project-level partner discovery', cells: {
-          jsw: ['p', 'Lists turnkey construction solutions as its own offering. Multi-vendor partner discovery is not verified.'],
-          sb:  ['n', 'Not verified from the public pages reviewed.'],
-          mog: ['n', 'Not verified from the public pages reviewed.'],
-          im:  ['n', 'Not verified from the public pages reviewed.'],
+        { label: 'Project-level partner discovery', gap: 'Each partner is found and coordinated separately.', cells: {
+          jsw: ['p', 'Describes JSW One Platforms as offering "turnkey construction solutions". Multi-vendor partner discovery is not stated.', SRC.jsw],
+          sb:  ['n', NV],
+          mog: ['n', NV],
+          im:  ['n', NV],
           us:  ['h', 'A project brief becomes a coordinated shortlist across PEB, steel, design, execution and logistics.'] } },
-        { label: 'Evidence-based trust', cells: {
-          jsw: ['n', 'Not verified from the public pages reviewed.'],
-          sb:  ['n', 'Not verified from the public pages reviewed.'],
-          mog: ['n', 'Not verified from the public pages reviewed.'],
-          im:  ['p', 'TrustSEAL covers identity-type checks. Capability and observed-performance layers are not verified.'],
+        { label: 'Evidence-based trust', gap: 'Hard to tell which businesses are real, current and capable.', cells: {
+          jsw: ['n', NV],
+          sb:  ['n', NV],
+          mog: ['n', NV],
+          im:  ['p', 'TrustSEAL Pro checks identity, documents, bank details, location and open disputes. No capability or performance evidence is described.', SRC.imTrust],
           us:  ['h', 'Three layers: identity, capability evidence and observed marketplace performance.'] } },
       ] },
     ],
@@ -1804,7 +1876,7 @@ window.DECK = {
 
   /* ---- Slide 6: stakeholder groups (product-vision.md) ---- */
   stakeholders: [
-    { id: 'materials', title: 'Steel and material suppliers', icon: 'package',
+    { id: 'materials', initial: true, title: 'Steel and material suppliers', icon: 'package',
       roles: ['Traders, stockists and distributors', 'Steel manufacturers', 'Plates, coils and structural sections', 'Fasteners, anchor bolts and sag rods', 'Insulation and welding consumables'] },
     { id: 'peb', title: 'PEB manufacturers', icon: 'warehouse',
       roles: ['PEB manufacturers', 'Turnkey PEB providers', 'Fabricators and roll-formers', 'Roofing, cladding and PUF panels', 'Purlins and related components'] },
@@ -1815,7 +1887,7 @@ window.DECK = {
     { id: 'logistics', title: 'Logistics and equipment', icon: 'truck',
       roles: ['Transport agencies', 'Crane, hydra and scaffolding providers', 'Machinery and equipment suppliers', 'Safety and tools providers'] },
     { id: 'finance', title: 'Finance and insurance', icon: 'landmark',
-      roles: ['Finance companies', 'Insurance companies'], explore: 'Inspection, testing and certification' },
+      roles: ['Finance companies', 'Insurance companies'] },
   ],
 
   /* ---- Slide 14: research workstreams (industry-research.md) ---- */
@@ -1830,8 +1902,8 @@ window.DECK = {
 
   /* ---- Slide 15: phased roadmap (no dates: timing depends on validation) ---- */
   roadmap: [
-    { id: 'p1', name: 'Delhi NCR foundation and demand', milestones: ['Map and verify priority suppliers in steel, PEB and accessories', 'Structured profiles, catalogues and guided tenders', 'AI search and quotation flow for NCR buyers'], gate: 'Verified, active suppliers and qualified leads per requirement' },
-    { id: 'p2', name: 'Ecosystem expansion', milestones: ['Add designers, contractors, logistics, finance and insurance partners', 'Project-level partner matching', 'Test monetisation options'], gate: 'Shortlist acceptance and repeat enquiries' },
+    { id: 'p1', name: 'Delhi NCR foundation and demand', milestones: ['Map and verify structural steel traders and stockists', 'Guided RFQs for warehouse and industrial-shed buyers', 'Comparable quotes and lead-quality measurement'], gate: 'Verified, active suppliers and qualified leads per requirement' },
+    { id: 'p2', name: 'Ecosystem expansion', milestones: ['Add PEB manufacturers, designers, contractors, logistics, finance and insurance partners', 'Project-level partner matching', 'Test monetisation options'], gate: 'Shortlist acceptance and repeat enquiries' },
     { id: 'p3', name: 'Pan-India expansion', milestones: ['Extend coverage beyond NCR using the validated playbook', 'Keep lead relevance high as coverage grows'], gate: 'Seller-reported lead relevance holds as coverage grows' },
     { id: 'p4', name: 'Global reach', milestones: ['Offer the same platform to other countries and regions', 'Adapt categories, standards and verification to each market'], gate: 'The playbook proves repeatable outside India' },
   ],
@@ -2130,6 +2202,8 @@ PEB(document.getElementById('cover-g'), { interactive: true, hook: 1 });
   const under = document.getElementById('eco-under'), beam = document.getElementById('eco-beam'), lines = document.getElementById('eco-lines');
   const nodesEl = document.getElementById('eco-nodes'), pulse = document.getElementById('eco-pulse'), read = document.getElementById('eco-read');
   const byId = Object.fromEntries(E.nodes.map(n => [n.id, n]));
+  const F = DECK.focus;
+  document.getElementById('eco-focus').innerHTML = `<b>Proposed initial focus · ${F.region}</b>${F.short}.`;
   const TOP = H.y - 32, BOT = H.y + 32;   // beam flanges; BOT is the datum
   let selected = null, raf = 0;
 
@@ -2163,10 +2237,12 @@ PEB(document.getElementById('cover-g'), { interactive: true, hook: 1 });
     b.className = `node ${n.kind}`; b.dataset.id = n.id;
     // joint centred on n.y (flows: label above the joint; partners: below). Parties: label under the support.
     b.style.left = n.x + 'px';
-    b.style.top = (n.kind === 'party' ? BOT + 84 : n.kind === 'flow' ? n.y - 60 : n.y - 16) + 'px';
+    // later-expansion participants carry a "Later" tag (flows stack it above the label, so lift them by its height)
+    const later = n.phase === 'later', tag = later ? '<em class="ftag ftag--later">Later</em>' : '';
+    b.style.top = (n.kind === 'party' ? BOT + 84 : n.kind === 'flow' ? n.y - 60 - (later ? 36 : 0) : n.y - 16) + 'px';
     b.setAttribute('data-s', 0); b.setAttribute('data-fx', 'fade'); b.style.setProperty('--d', delay + 380);
-    b.setAttribute('aria-label', `${n.label}: ${n.gets}`);
-    b.innerHTML = n.kind === 'party' ? `<span>${n.label}</span>` : `<i class="j"></i><span>${n.label}</span>`;
+    b.setAttribute('aria-label', `${n.label}${later ? ', later expansion' : ''}: ${n.gets}`);
+    b.innerHTML = n.kind === 'party' ? `<span>${n.label}</span>` : `<i class="j"></i><span>${n.label}</span>${tag}`;
     b.addEventListener('mouseenter', () => select(n.id));
     b.addEventListener('focus', () => select(n.id));
     b.addEventListener('click', () => select(n.id));
@@ -2191,7 +2267,7 @@ PEB(document.getElementById('cover-g'), { interactive: true, hook: 1 });
     read.querySelector('.rd-empty').hidden = true;
     const body = read.querySelector('.rd-body'); body.hidden = false;
     body.style.animation = 'none'; void body.offsetWidth; body.style.animation = '';
-    read.querySelector('.rd-name').textContent = n.label;
+    read.querySelector('.rd-name').innerHTML = `${n.label} <span class="ftag ${n.phase === 'later' ? 'ftag--later">Later expansion' : 'ftag--now">Initial focus'}</span>`;
     read.querySelector('.rd-gets').textContent = n.gets;
     read.querySelector('.rd-brings').textContent = n.brings + ' Counterpart: ' + pair.label + '.';
     const a = attach(n), b = attach(pair);
@@ -2219,14 +2295,15 @@ PEB(document.getElementById('cover-g'), { interactive: true, hook: 1 });
   });
 })();
 
-/* 06 · stakeholder bays rendered from DECK.stakeholders */
+/* 06 · stakeholder bays rendered from DECK.stakeholders; the initial-focus bay is tagged, the rest are later expansion */
 (() => {
   const el = document.getElementById('st-bays');
   el.innerHTML = DECK.stakeholders.map((g, i) => `
-    <section class="bay" tabindex="0" data-s="0" style="--d:${350 + i * 110}" aria-label="${g.title}">
+    <section class="bay${g.initial ? ' now' : ''}" tabindex="0" data-s="0" style="--d:${350 + i * 110}" aria-label="${g.title}${g.initial ? ', initial focus' : ', later expansion'}">
       <div class="bub"><svg class="ic"><use href="#i-${g.icon}"/></svg></div>
       <h3>${g.title}</h3>
-      <ul>${g.roles.map(r => `<li>${r}</li>`).join('')}${g.explore ? `<li class="explore">${g.explore}<br><i>to be explored</i></li>` : ''}</ul>
+      <span class="ftag ${g.initial ? 'ftag--now">Initial focus' : 'ftag--later">Later expansion'}</span>
+      <ul>${g.roles.map(r => `<li>${r}</li>`).join('')}</ul>
     </section>`).join('');
 })();
 
@@ -2235,12 +2312,16 @@ PEB(document.getElementById('cover-g'), { interactive: true, hook: 1 });
   const TEXT = 'Need 120 MT of ISMC 200 for a warehouse project near Manesar, delivery within 3 weeks.';
   const HTML = 'Need <mark>120 MT</mark> of <mark>ISMC 200</mark> for a <mark>warehouse</mark> project <mark>near Manesar</mark>, delivery <mark>within 3 weeks</mark>.';
   const FIELDS = [['Product', 'ISMC 200'], ['Quantity', '120 MT'], ['Location', 'Near Manesar'], ['Delivery timeline', 'Within 3 weeks'], ['Project type', 'Warehouse'], ['Grade or standard', 'Not specified. Add it to sharpen the match.', true]];
+  // No hidden score: every match is checked against the same four signals from the requirement,
+  // in the same order, and ranked by how many its listing shows. Stock and capacity are never signals:
+  // only the supplier can confirm them.
   const SUPP = [
-    { n: 'Supplier A', loc: 'Gurugram', fit: 'Strong fit', score: 92, ev: [['ok', 'Lists ISMC 200 in its catalogue'], ['ok', 'Service area includes Manesar'], ['ok', 'States lead time within 3 weeks'], ['ok', 'GST registration checked']] },
-    { n: 'Supplier B', loc: 'Faridabad', fit: 'Good fit', score: 84, ev: [['ok', 'Lists ISMC 200 in its catalogue'], ['ok', 'Service area includes Manesar'], ['flag', 'Capacity not yet confirmed'], ['ok', 'GST registration checked']] },
-    { n: 'Supplier C', loc: 'Bawal', fit: 'Partial fit', score: 71, ev: [['flag', 'Lists ISMC sections, grade not specified'], ['ok', 'Service area includes Manesar'], ['flag', 'Lead time not stated'], ['ok', 'GST registration checked']] },
+    { n: 'Supplier A', loc: 'Gurugram', ev: [['ok', 'Lists ISMC 200 in its catalogue'], ['ok', 'Service area includes Manesar'], ['ok', 'States lead time within 3 weeks'], ['ok', 'GST registration checked']] },
+    { n: 'Supplier B', loc: 'Faridabad', ev: [['ok', 'Lists ISMC 200 in its catalogue'], ['ok', 'Service area includes Manesar'], ['flag', 'Lead time not stated'], ['ok', 'GST registration checked']] },
+    { n: 'Supplier C', loc: 'Bawal', ev: [['flag', 'Lists ISMC sections; ISMC 200 not listed'], ['ok', 'Service area includes Manesar'], ['flag', 'Lead time not stated'], ['ok', 'GST registration checked']] },
   ];
   const icon = n => `<svg class="ic"><use href="#i-${n}"/></svg>`;
+  document.getElementById('ai-focus').innerHTML = `<b>Proposed initial use case · ${DECK.focus.region}</b>${DECK.focus.useCase}, shown here for structural steel on a warehouse project.`;
   document.getElementById('ai-fields').innerHTML = FIELDS.map((f, i) =>
     `<li class="${f[2] ? 'miss' : ''}" data-s="1" style="--d:${i * 170}"><div class="l">${f[0]}${f[2] ? ', missing' : ''}</div><div class="v"><span contenteditable="true" spellcheck="false" role="textbox" aria-label="${f[0]}">${f[1]}</span>${icon('pencil')}</div></li>`).join('');
   const ml = document.getElementById('ai-matches');
@@ -2248,8 +2329,8 @@ PEB(document.getElementById('cover-g'), { interactive: true, hook: 1 });
     <li data-s="2" style="--d:${i * 200}" class="${i === 0 ? 'open' : ''}">
       <button class="m" aria-expanded="${i === 0}">
         <span class="rk">${i + 1}</span>
-        <span><span class="nm">${s.n}<small>${s.loc}</small></span><div class="fit">${s.fit}. ${s.ev.filter(e => e[0] === 'ok').length} of ${s.ev.length} signals confirmed</div></span>
-        <span class="sc"><b>${s.score}</b><i style="--w:${s.score}%"></i></span>
+        <span><span class="nm">${s.n}<small>${s.loc}</small></span><div class="fit">${s.ev.filter(e => e[0] === 'ok').length} of ${s.ev.length} signals found in its listing</div></span>
+        <span class="sc" aria-hidden="true"><b>${s.ev.filter(e => e[0] === 'ok').length}<small>/${s.ev.length}</small></b><span class="pips">${s.ev.map((_, k) => `<i class="${k < s.ev.filter(e => e[0] === 'ok').length ? 'ok' : 'flag'}"></i>`).join('')}</span></span>
       </button>
       <div class="ev">${s.ev.map(e => `<span class="${e[0]}">${icon(e[0] === 'ok' ? 'circle-check' : 'triangle-alert')}${e[1]}</span>`).join('')}</div>
     </li>`).join('');
@@ -2419,33 +2500,50 @@ PEB(document.getElementById('cover-g'), { interactive: true, hook: 1 });
   Deck.hook(11, { enter(e) { if (!e.instant) run(); }, reset() { cancelAnimationFrame(raf); tok.setAttribute('opacity', 0); }, final() { cancelAnimationFrame(raf); tok.setAttribute('opacity', 0); } });
 })();
 
-/* 12 · evidence matrix rendered from DECK.competitors; click a cell for the statement and its source */
+/* 12 · gaps first: four steel and PEB sourcing gaps (restated from slide 4), our proposed response to each,
+   and competitor evidence as small, sourced context. A compact strip shows the baseline features
+   competitors already state. Select any competitor mark for its statement and source link. */
 (() => {
   const C = DECK.competitors, $ = id => document.getElementById(id);
-  const ST = { s: 'Publicly stated', p: 'Partly stated', n: 'Not verified', x: 'Outside initial scope', h: 'Proposed' };
-  const slide = document.querySelector('.s12');
-  let html = '<div class="hdr" data-s="0" data-fx="fade" style="--d:200"><span></span>' + C.cols.map(c => `<span class="${c.id === 'us' ? 'us' : ''}"><b>${c.name}</b>${c.sub ? `<i>${c.sub}</i>` : ''}</span>`).join('') + '</div>';
-  let n = 0;
-  C.groups.forEach((g, gi) => {
-    html += `<div class="grp g${gi}"><h3 data-s="0" data-fx="fade" style="--d:${300 + n * 60}">${g.title}</h3>`;
-    g.rows.forEach((r, ri) => {
-      html += `<div class="row" data-s="0" data-fx="fade" style="--d:${350 + (n++) * 80}"><span class="lab">${r.label}</span>` +
-        C.cols.map(c => { const st = r.cells[c.id][0]; return `<button class="cell ${c.id === 'us' ? 'us' : ''}" data-g="${gi}" data-r="${ri}" data-c="${c.id}" aria-label="${c.name}, ${r.label}: ${ST[st]}"><i class="g g-${st}"></i></button>`; }).join('') + '</div>';
-    });
-    html += '</div>';
-  });
-  $('cm-table').innerHTML = html;
+  const ST = { s: 'Publicly stated', p: 'Partly stated', n: 'Not confirmed in reviewed sources', x: 'Outside initial scope', h: 'Proposed' };
+  const host = u => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+  const comps = C.cols.filter(c => c.id !== 'us');
+  const [base, diff] = C.groups;
+  const mark = (gi, ri, c, st, label) =>
+    `<button class="cm" data-g="${gi}" data-r="${ri}" data-c="${c.id}" aria-label="${c.name}, ${label}: ${ST[st]}"><i class="g g-${st}"></i>${c.name}</button>`;
+
+  // ---- the story: gap -> proposed response -> what reviewed competitors state ----
+  $('cm-gaps').innerHTML =
+    `<div class="gh" data-s="0" data-fx="fade" style="--d:350"><span>The gap</span><span>Our proposed response</span><span>In reviewed competitor sources</span></div>` +
+    diff.rows.map((r, ri) => `
+    <div class="gr" data-s="0" style="--d:${450 + ri * 120 - ri * ri * 8}">
+      <p class="gap"><b>${String(ri + 1).padStart(2, '0')}</b>${r.gap}</p>
+      <div class="resp"><h3>${r.label} <span class="ftag ftag--now">Proposed</span></h3><p>${r.cells.us[1]}</p></div>
+      <div class="ctx">${comps.map(c => mark(1, ri, c, r.cells[c.id][0], r.label)).join('')}</div>
+    </div>`).join('');
+
+  // ---- secondary: baseline features others already state ----
+  $('cm-base').innerHTML = `<h2 data-s="0" data-fx="fade" style="--d:1000">Baseline features competitors already state</h2><div class="bl" data-s="0" data-fx="fade" style="--d:1050">` +
+    base.rows.map((r, ri) => `<div class="bf"><span class="bfl">${r.label}</span><span class="bfm">${comps.map(c => {
+      const st = r.cells[c.id][0];
+      return `<button class="dot" data-g="0" data-r="${ri}" data-c="${c.id}" aria-label="${c.name}, ${r.label}: ${ST[st]}" title="${c.name}"><i class="g g-${st}"></i></button>`;
+    }).join('')}</span></div>`).join('') + `</div><p class="bk">Marks in order: ${comps.map(c => c.name).join(', ')}. Our platform plans the same baseline, except delivery tracking, which is outside the initial scope.</p>`;
+
+  // ---- readout ----
   const out = $('cm-out');
+  const key = () => {
+    Deck.$$('.s12 .cm, .s12 .dot').forEach(b => b.classList.remove('sel'));
+    out.innerHTML = `<h2>How to read competitor marks</h2><ul class="key">${['s', 'p', 'n'].map(k => `<li><i class="g g-${k}"></i>${ST[k]}</li>`).join('')}</ul><p class="src">Not confirmed in reviewed sources is not the same as not offered. Select any mark for the statement and its source.</p>`;
+  };
   function show(gi, ri, cid) {
-    const r = C.groups[gi].rows[ri], c = C.cols.find(x => x.id === cid), [st, tx] = r.cells[cid];
-    Deck.$$('.s12 .cell').forEach(b => b.classList.toggle('sel', +b.dataset.g === gi && +b.dataset.r === ri && b.dataset.c === cid));
+    const r = C.groups[gi].rows[ri], c = C.cols.find(x => x.id === cid), [st, tx, url] = r.cells[cid];
+    Deck.$$('.s12 .cm, .s12 .dot').forEach(b => b.classList.toggle('sel', +b.dataset.g === gi && +b.dataset.r === ri && b.dataset.c === cid));
     out.innerHTML = `<div class="rk">${c.name}<span>${r.label}</span></div><div class="st"><i class="g g-${st}"></i>${ST[st]}</div><p>${tx}</p>` +
-      (C.sources[cid] ? `<p class="src">Source: ${C.sources[cid]}</p>` : '<p class="src">A proposal to test with buyers and sellers. Not a verified capability.</p>');
+      (url ? `<p class="src">Source: <a href="${url}" target="_blank" rel="noopener">${host(url)}</a>, reviewed ${C.reviewed}</p>` : `<p class="src">Public sources reviewed ${C.reviewed}.</p>`);
   }
-  Deck.$$('.s12 .cell').forEach(b => b.addEventListener('click', () => show(+b.dataset.g, +b.dataset.r, b.dataset.c)));
-  const sync = () => Deck.state.step >= 1 ? show(1, 1, 'us') : show(0, 2, 'sb');
-  show(0, 2, 'sb');
-  Deck.hook(12, { enter: sync, step: sync, final() { show(1, 1, 'us'); } });
+  Deck.$$('.s12 .cm, .s12 .dot').forEach(b => b.addEventListener('click', () => b.classList.contains('sel') ? key() : show(+b.dataset.g, +b.dataset.r, b.dataset.c)));
+  key();
+  Deck.hook(12, { reset: key, final: key });
 })();
 
 /* 13 · six proposed levers rise like a staircase; one stepped line traces the tops as they arrive.
@@ -2510,7 +2608,7 @@ PEB(document.getElementById('cover-g'), { interactive: true, hook: 1 });
    structure the deck opened with now stands closed in. Next steps are shown at once (no step). */
 (() => {
   PEB(document.getElementById('cl-g'), { box: [980, 250, 1932, 948], clad: 5 });
-  const N = [['Map the supplier universe in Delhi NCR', 'network'], ['Interview buyers and sellers', 'users'], ['Test pricing concepts', 'scale'], ['Run a controlled pilot', 'flag']];
+  const N = [['Map structural steel traders and stockists in Delhi NCR', 'network'], ['Interview warehouse and industrial-shed buyers', 'users'], ['Test pricing concepts', 'scale'], ['Run a controlled pilot', 'flag']];
   document.getElementById('cl-next').innerHTML = N.map((n, i) => `<li data-s="0" data-fx="fade" style="--d:${1000 + i * 120 - i * i * 10}"><svg class="ic"><use href="#i-${n[1]}"/></svg>${n[0]}</li>`).join('');
 })();
 

@@ -38,3 +38,9 @@
 .s05 .node:hover .j, .s05 .node:focus-visible .j, .s05 .node.sel .j { transform: scale(1.25); background: var(--accent); }
 .s05 .node.sel span, .s05 .node.pair span { color: var(--on-dark-1); }
 .s05 .node.pair .j { border-color: var(--orange-500); background: var(--orange-500); }
+.s05 .focus { left: 96px; top: 306px; width: 520px; color: var(--on-dark-2); }
+.s05 .focus b { color: var(--teal-500); }
+.s05 .node .ftag { font-style: normal; height: 22px; font-size: 11.5px; color: var(--on-dark-3); border-color: rgba(233,238,239,.3); }
+.s05 .rd-name .ftag { margin-left: 10px; position: relative; top: -3px; }
+.s05 .rd-name .ftag--now { color: var(--teal-500); border-color: rgba(23,190,166,.6); }
+.s05 .rd-name .ftag--later { color: var(--on-dark-3); border-color: rgba(233,238,239,.3); }

@@ -24,7 +24,11 @@
 .s08 .frow .k { font-size: 18px; color: var(--fg-2); font-weight: 520; }
 .s08 .frow .val { font-weight: 560; letter-spacing: -.012em; }
 .s08 .frow .st { text-align: right; font-size: 15px; font-weight: 600; color: var(--teal-700); display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
-.s08 .frow.miss { background: repeating-linear-gradient(135deg, rgba(245,145,65,.12) 0 1px, transparent 1px 9px); outline: 1.5px dashed var(--orange-500); outline-offset: -1px; }
+/* missing rows: the dashed frame sits outside the row's text columns, so content keeps the table's alignment
+   and the border and warning icon get room on every side */
+.s08 .frow.miss { position: relative; isolation: isolate; min-height: 72px; margin: 14px 0; border-bottom-color: transparent; }
+.s08 .frow.miss + .frow.miss { margin-top: 22px; }
+.s08 .frow.miss::before { content: ''; position: absolute; inset: -6px -18px; z-index: -1; border: 1.5px dashed var(--orange-500); border-radius: 4px; background: repeating-linear-gradient(135deg, rgba(245,145,65,.12) 0 1px, transparent 1px 9px); }
 .s08 .frow.miss .val { color: var(--orange-700); font-weight: 520; font-size: 20px; }
 .s08 .frow.miss .st { color: var(--orange-700); }
 .s08 .frow.filled .val { display: flex; align-items: center; gap: 14px; }
